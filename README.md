@@ -3,7 +3,7 @@
 Empirical optimization, HIP KFD VMM stabilization, asymmetric KV quantization measurements, and Linux serving configuration for **Mistral 5 NemoChonk Nano (`NemoChonk-Nano-95B-A7B`, Compact pack)** at **512K (`524,288`) configured / 480K (`491,520`–`499,825`) measured context** on a single 16 GiB AMD RDNA2 card (`gfx1030`, Linux ROCm/HIP).
 
 - **Source fork & branch:** [`unixyo/Strata` (`research/nemochonk-rdna2-512k-20261225`)](https://github.com/unixyo/Strata/tree/research/nemochonk-rdna2-512k-20261225) *(based on `Niko1221/Strata@69332f6`, `v0.2.36.1` + RDNA2 opt branch `1f1d5ab` + 512K long-context branch `b7472f1`)*
-- **Upstream benchmark / scope check:** *(link to `Niko1221/Strata` issue once opened)*
+- **Upstream benchmark / scope check:** [`Niko1221/Strata#11490`](https://github.com/Niko1221/Strata/issues/11490)
 
 > **Transparency note:** Single-machine, custom-build RDNA2 research archive — not stock `main` and not a prebuilt release. Raw benchmark JSONs, sanitized engine logs, fixture generators, KL recomputation output, and the standalone CPU fault-injection runner are included in `results/`, `config/`, and `scripts/`.
 
