@@ -1,0 +1,46 @@
+{
+  "exe": "<REPO_ROOT>/build-hip/strata-nemochonk",
+  "args": [
+    "--model",
+    "<MODEL_DIR>/Concise-NemoChonk-Nano-95B-A7B-Heretic-Uncensored-Compact.strata",
+    "--ctx",
+    "524288",
+    "--spec",
+    "1",
+    "--ram-gib",
+    "23",
+    "--conversation-cache-mib",
+    "4096"
+  ],
+  "user_args": [
+    "--spec",
+    "1",
+    "--ram-gib",
+    "23",
+    "--conversation-cache-mib",
+    "4096"
+  ],
+  "cwd": "<REPO_ROOT>/terminal",
+  "tokenizer": "<MODEL_DIR>/tokenizer-serve",
+  "model_name": "nemochonk-heretic-compact",
+  "arch": "nemochonk",
+  "backend": "hip",
+  "log": "<MODEL_DIR>/ncx_engine.log",
+  "port": 8095,
+  "host": "127.0.0.1",
+  "drafting": "on",
+  "nemochonk_dmtp5": "<MODEL_DIR>/NemoChonk-Nano-95B-A7B-DMTP5.strata",
+  "nemochonk_vision": "<MODEL_DIR>/NemoChonk-Nano-95B-A7B-Vision.strata",
+  "nemochonk_vision_device": "cpu",
+  "nemochonk_vision_ram_gib": 1.75,
+  "family": "nemochonk",
+  "reasoning_effort": "high",
+  "env": {
+    "HIP_VISIBLE_DEVICES": "0",
+    "NCX_ELASTIC_KV": "1",
+    "NCX_KV_TYPE": "k8v4",
+    "NCX_IDX_K_TYPE": "bf16",
+    "NCX_KV_ROT": "0",
+    "NCX_RESERVE_GIB": "0.85"
+  }
+}

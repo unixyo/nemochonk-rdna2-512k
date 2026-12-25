@@ -1,0 +1,73 @@
+{
+  "binary": "<REPO_ROOT>/build-hip/strata-nemochonk",
+  "vram_start_gib": 14.834,
+  "vram_total_gib": 15.984,
+  "rss_start_gib": 23.99,
+  "steps": [
+    {
+      "stage": "1_cold_480k",
+      "prompt_tokens": 491520,
+      "reused": 0,
+      "pp_tok_s": 1264.54,
+      "tg_tok_s": 32.37,
+      "expert_hit_rate": 0.0122,
+      "vram_used_gib": 14.9408,
+      "rss_gib": 24.441,
+      "wall_s": 389.8
+    },
+    {
+      "stage": "2_after_reset_4097",
+      "prompt_tokens": 4097,
+      "reused": 0,
+      "pp_tok_s": 1609.82,
+      "tg_tok_s": 36.87,
+      "expert_hit_rate": 0.4328,
+      "vram_used_gib": 14.9408,
+      "rss_gib": 24.441,
+      "wall_s": 3.43
+    },
+    {
+      "stage": "3_extend_128k",
+      "prompt_tokens": 131072,
+      "reused": 4097,
+      "pp_tok_s": 1710.94,
+      "tg_tok_s": 59.68,
+      "expert_hit_rate": 0.0423,
+      "vram_used_gib": 14.9409,
+      "rss_gib": 24.448,
+      "wall_s": 74.78
+    },
+    {
+      "stage": "4_after_reset_480k",
+      "prompt_tokens": 491520,
+      "reused": 0,
+      "pp_tok_s": 1401.13,
+      "tg_tok_s": 51.49,
+      "expert_hit_rate": 0.014,
+      "vram_used_gib": 14.9409,
+      "rss_gib": 24.45,
+      "wall_s": 351.52
+    }
+  ],
+  "kv_log_lines": [
+    "[ncx] experts: POOL 3817 exact-size hot slots + 128 scratch x 3.19 MiB (8.97 GiB VRAM, elastic VMM), pinned RAM 23.00 GiB, pageable RAM 0.00 GiB, seeded 3817 hot experts in 23.3s",
+    "[kv] elastic pool shrink: hot slots 3817 -> 2878 (freed 2.002 GiB VRAM for KV growth)",
+    "[kv] pos 491520: mapped 2.062 GiB of 2.20 GiB reserved; device used 14.62 GiB",
+    "[kv] elastic pool shrink: hot slots 2878 -> 2871 (freed 0.014 GiB VRAM for KV growth)",
+    "[kv] elastic pool restore: hot slots 2871 -> 3817 (pool mapped 8.97 GiB)",
+    "[kv] elastic pool re-seed: 946 experts from pinned RAM",
+    "[kv] reset: unmapped 2.016 GiB (mapped now 0.062 GiB); device used 14.74 GiB",
+    "[kv] elastic pool shrink: hot slots 3817 -> 3793 (freed 0.049 GiB VRAM for KV growth)",
+    "[kv] pos 4097: mapped 0.109 GiB of 2.20 GiB reserved; device used 14.74 GiB",
+    "[kv] elastic pool shrink: hot slots 3793 -> 3560 (freed 0.484 GiB VRAM for KV growth)",
+    "[kv] pos 131072: mapped 0.594 GiB of 2.20 GiB reserved; device used 14.74 GiB",
+    "[kv] elastic pool shrink: hot slots 3560 -> 3553 (freed 0.014 GiB VRAM for KV growth)",
+    "[kv] elastic pool restore: hot slots 3553 -> 3817 (pool mapped 8.97 GiB)",
+    "[kv] elastic pool re-seed: 264 experts from pinned RAM",
+    "[kv] reset: unmapped 0.547 GiB (mapped now 0.062 GiB); device used 14.74 GiB",
+    "[kv] elastic pool shrink: hot slots 3817 -> 2878 (freed 2.002 GiB VRAM for KV growth)",
+    "[kv] pos 491520: mapped 2.062 GiB of 2.20 GiB reserved; device used 14.74 GiB",
+    "[kv] elastic pool shrink: hot slots 2878 -> 2871 (freed 0.014 GiB VRAM for KV growth)"
+  ],
+  "vram_after_close_gib": 0.0748
+}

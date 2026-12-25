@@ -1,0 +1,66 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[ncx] KV cache type: k8v4 (k=q8_0 v=q4_0 idx_k=fp8_g64 rot=0)
+[ncx] routing prior: Section 2 strp_prior_f32
+[ncx] Section 1 (4.77 GiB) read sequentially in 1.5s
+[ncx] ARCH AMD Radeon RX 6900 XT (gfx1030): sm_103, 40 SMs, L2 4 MiB, VRAM 16.0 GiB (discrete) -> class RDNA2, table: RX 6700 XT gfx1031 (boxia, Linux): RDNA2 zero-spill fdot2 GEMM+grouped, sdot4 experts, tmax 1024+pp4096 (12 GiB), cpu_on_pool_frac=0.40; 16 GiB Navi 21: 1.35 GiB reserve for staging + HIP GEMM/GDP/DSA workspace, pp_max up to 16384 in bench | w1 rows/warp 4, w2 passes 4, graphs on (T<=8), scratch 1/8 [16..128] slots, reserve 1.350 GiB, drafting default off, tmax 1024, experts int8 dp4a, 16-bit activations
+[ncx] KV cache: elastic arena (mapped as the context grows, expert pool slots given up in exchange)
+[ncx] PLAN: context 0.78 + trunk 4.33 + state 0.04 (kv_max 2.14 elastic) + scratch 0.57 + experts 8.56 (pool 2748) = 14.63 GiB of budget 15.98 GiB
+[ncx] trunk uploaded: 4.33 GiB in 3.0s
+[ncx] pinned H2D probe: 26.7 GB/s -> CPU expert pool off (copy the slab instead)
+[ncx] Linux HIP TTM pages_limit: capping auto pinned RAM 39.45 -> 23.06 GiB
+[ncx] host tiers: pinned RAM 23.06 GiB (2.00 GiB of it copies of hot slots), pageable RAM 0.00 GiB, VRAM-only hot 6.56 GiB, non-resident left on HOME_PACK 1.10 GiB
+[ncx] experts: POOL 3817 exact-size hot slots + 128 scratch x 3.19 MiB (8.97 GiB VRAM, elastic VMM), pinned RAM 23.06 GiB, pageable RAM 0.00 GiB, seeded 3817 hot experts in 51.0s
+[ncx] READY: trunk 4.33 GiB + experts 8.97 GiB (pool) + state 0.03 GiB; GPU used 14.26 GiB of 15.98 GiB (plan 14.63 GiB, delta -380 MiB); load 54.0s
+[ncx] routing prior: Section 2 strp_prior_f32
+[ncx] DMTP-5 loaded: 64/512 experts (204.0 MiB, top_k=6, rmode=0), 2b proxy 32768+512 (30.5 MiB), INT8 KV ring W=8192 (4.1 MiB), zero-history gdp_commit (32 GDP layers, 9.0 MiB), total delta 362.0 MiB (0.354 GiB) in 0.2s
+[ncx] serve: speculative decode on (experts in VRAM 27%)
+[kv] pos 4096: mapped 0.062 GiB of 2.20 GiB reserved; device used 14.62 GiB
+[pp-pool] prefill chunk 4096 (super 4096, S=1, decode 1024): 0.69 GiB borrowed from 425 hot slots (425 evicted, 10%), 0 stg groups, 0 ms
+[pp-pool] + 64 staging slots (0.20 GiB), scratch region now 192 slots (96/half)
+[ncx] grouped prefill experts active (AMD RDNA2 MoE BK64 sdot4)
+[pp-pool] restored 425 experts (0 reused untouched, zero copy), 1 ms issue (prefill 2.29s since begin)
+[pp-pool] PCIe during the prefill: 20.06 GiB of expert slabs uploaded in 2.29s = 8.75 GiB/s (9.39 GB/s) average, 9431 expert copies
+[kv] elastic pool shrink: hot slots 3817 -> 3793 (freed 0.049 GiB VRAM for KV growth)
+[ncx] MTP_STATS used=30 accepted=23 drafted=52 cycles=40 emitted=63
+[kv] elastic pool shrink: hot slots 3793 -> 3757 (freed 0.076 GiB VRAM for KV growth)
+[kv] pos 32768: mapped 0.188 GiB of 2.20 GiB reserved; device used 14.73 GiB
+[pp-pool] prefill chunk 4096 (super 16384, S=4, decode 1024): 1.36 GiB borrowed from 732 hot slots (732 evicted, 18%), 133 stg groups, 1 ms
+[pp-pool] + 64 staging slots (0.20 GiB), scratch region now 192 slots (96/half)
+[pp-pool] restored 732 experts (0 reused untouched, zero copy), 69 ms issue (prefill 16.34s since begin)
+[pp-pool] PCIe during the prefill: 95.35 GiB of expert slabs uploaded in 16.28s = 5.86 GiB/s (6.29 GB/s) average, 45244 expert copies
+[kv] elastic pool shrink: hot slots 3757 -> 3748 (freed 0.018 GiB VRAM for KV growth)
+[ncx] MTP_STATS used=32 accepted=24 drafted=58 cycles=39 emitted=63
+[kv] elastic pool shrink: hot slots 3748 -> 3560 (freed 0.391 GiB VRAM for KV growth)
+[kv] pos 131072: mapped 0.594 GiB of 2.20 GiB reserved; device used 14.74 GiB
+[pp-pool] indexer scores 32 MiB borrowed (resident 16 MiB)
+[pp-pool] prefill chunk 4096 (super 16384, S=4, decode 1024): 1.39 GiB borrowed from 739 hot slots (739 evicted, 20%), 135 stg groups, 0 ms
+[pp-pool] + 64 staging slots (0.20 GiB), scratch region now 192 slots (96/half)
+[pp-pool] restored 739 experts (0 reused untouched, zero copy), 72 ms issue (prefill 59.98s since begin)
+[pp-pool] PCIe during the prefill: 218.48 GiB of expert slabs uploaded in 59.91s = 3.65 GiB/s (3.92 GB/s) average, 103635 expert copies
+[kv] elastic pool shrink: hot slots 3560 -> 3553 (freed 0.014 GiB VRAM for KV growth)
+[ncx] MTP_STATS used=23 accepted=16 drafted=35 cycles=45 emitted=63
+[ncx] spec: pred 0/0 accepted, lookup 2/9 accepted, 64 tokens in 1311 ms
+[kv] elastic pool shrink: hot slots 3553 -> 3303 (freed 0.531 GiB VRAM for KV growth)
+[kv] pos 262144: mapped 1.141 GiB of 2.20 GiB reserved; device used 14.74 GiB
+[pp-pool] indexer scores 64 MiB borrowed (resident 16 MiB)
+[pp-pool] prefill chunk 4096 (super 16384, S=4, decode 1024): 1.42 GiB borrowed from 755 hot slots (755 evicted, 22%), 135 stg groups, 0 ms
+[pp-pool] + 64 staging slots (0.20 GiB), scratch region now 192 slots (96/half)
+[pp-pool] restored 755 experts (0 reused untouched, zero copy), 75 ms issue (prefill 91.14s since begin)
+[pp-pool] PCIe during the prefill: 273.38 GiB of expert slabs uploaded in 91.07s = 3.00 GiB/s (3.22 GB/s) average, 129668 expert copies
+[ncx] MTP_STATS used=33 accepted=18 drafted=48 cycles=41 emitted=63
+[ncx] spec: pred 0/0 accepted, lookup 4/5 accepted, 64 tokens in 1310 ms
+[kv] elastic pool shrink: hot slots 3303 -> 2878 (freed 0.924 GiB VRAM for KV growth)
+[kv] pos 491520: mapped 2.062 GiB of 2.20 GiB reserved; device used 14.74 GiB
+[pp-pool] indexer scores 120 MiB borrowed (resident 16 MiB)
+[pp-pool] prefill chunk 4096 (super 16384, S=4, decode 1024): 1.48 GiB borrowed from 781 hot slots (781 evicted, 26%), 136 stg groups, 0 ms
+[pp-pool] + 64 staging slots (0.20 GiB), scratch region now 192 slots (96/half)
+[pp-pool] restored 781 experts (0 reused untouched, zero copy), 80 ms issue (prefill 191.60s since begin)
+[pp-pool] PCIe during the prefill: 439.12 GiB of expert slabs uploaded in 191.52s = 2.29 GiB/s (2.46 GB/s) average, 208063 expert copies
+[kv] elastic pool shrink: hot slots 2878 -> 2871 (freed 0.014 GiB VRAM for KV growth)
+[ncx] MTP_STATS used=21 accepted=12 drafted=30 cycles=51 emitted=63
+[ncx] spec: pred 0/0 accepted, lookup 0/7 accepted, 64 tokens in 1631 ms
+[kv] elastic pool restore: hot slots 2871 -> 3817 (pool mapped 8.97 GiB)
+[kv] elastic pool re-seed: 946 experts from pinned RAM
+[kv] reset: unmapped 2.016 GiB (mapped now 0.062 GiB); device used 14.74 GiB
+[kv] pos 7: mapped 0.062 GiB of 2.20 GiB reserved; device used 14.74 GiB
+[ncx] MTP_STATS used=4 accepted=3 drafted=7 cycles=12 emitted=15

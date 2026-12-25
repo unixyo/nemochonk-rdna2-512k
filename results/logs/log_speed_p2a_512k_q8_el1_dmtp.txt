@@ -1,0 +1,41 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[ncx] KV cache type: q8_0
+[ncx] routing prior: Section 2 strp_prior_f32
+[ncx] Section 1 (4.77 GiB) read sequentially in 1.5s
+[ncx] ARCH AMD Radeon RX 6900 XT (gfx1030): sm_103, 40 SMs, L2 4 MiB, VRAM 16.0 GiB (discrete) -> class RDNA2, table: RX 6700 XT gfx1031 (boxia, Linux): RDNA2 zero-spill fdot2 GEMM+grouped, sdot4 experts, tmax 1024+pp4096 (12 GiB), cpu_on_pool_frac=0.40; 16 GiB Navi 21: 1.35 GiB reserve for staging + HIP GEMM/GDP/DSA workspace, pp_max up to 16384 in bench | w1 rows/warp 4, w2 passes 4, graphs on (T<=8), scratch 1/8 [16..128] slots, reserve 1.350 GiB, drafting default off, tmax 1024, experts int8 dp4a, 16-bit activations
+[ncx] KV cache: elastic (hipMemAddressReserve + 2 MiB chunks mapped as the context grows)
+[ncx] PLAN: context 0.78 + trunk 4.33 + state 0.04 (kv_max 3.12 elastic) + scratch 0.57 + experts 8.56 (pool 2748) = 14.63 GiB of budget 15.98 GiB
+[ncx] trunk uploaded: 4.33 GiB in 3.1s
+[ncx] pinned H2D probe: 26.8 GB/s -> CPU expert pool off (copy the slab instead)
+[ncx] Linux HIP TTM pages_limit: capping auto pinned RAM 37.61 -> 23.06 GiB
+[ncx] host tiers: pinned RAM 23.06 GiB (2.00 GiB of it copies of hot slots), pageable RAM 0.00 GiB, VRAM-only hot 3.50 GiB, non-resident left on HOME_PACK 4.16 GiB
+[ncx] experts: POOL 2380 exact-size hot slots + 128 scratch x 3.19 MiB (5.91 GiB VRAM), pinned RAM 23.06 GiB, pageable RAM 0.00 GiB, seeded 2380 hot experts in 28.9s
+[ncx] READY: trunk 4.33 GiB + experts 5.91 GiB (pool) + state 3.15 GiB; GPU used 11.14 GiB of 15.98 GiB (plan 14.63 GiB, delta -3578 MiB); load 32.1s
+[ncx] routing prior: Section 2 strp_prior_f32
+[ncx] DMTP-5 loaded: 64/512 experts (204.0 MiB, top_k=6, rmode=0), 2b proxy 32768+512 (30.5 MiB), INT8 KV ring W=8192 (4.1 MiB), zero-history gdp_commit (32 GDP layers, 9.0 MiB), total delta 362.0 MiB (0.354 GiB) in 0.1s
+[ncx] serve: speculative decode on (experts in VRAM 17%)
+[pp-pool] prefill chunk 4096 (super 4096, S=1, decode 1024): 0.69 GiB borrowed from 405 hot slots (405 evicted, 16%), 0 stg groups, 0 ms
+[pp-pool] + 64 staging slots (0.20 GiB), scratch region now 192 slots (96/half)
+[ncx] grouped prefill experts active (AMD RDNA2 MoE BK64 sdot4)
+[pp-pool] restored 405 experts (0 reused untouched, zero copy), 0 ms issue (prefill 2.54s since begin)
+[pp-pool] PCIe during the prefill: 23.01 GiB of expert slabs uploaded in 2.54s = 9.04 GiB/s (9.71 GB/s) average, 10802 expert copies
+[ncx] MTP_STATS used=36 accepted=17 drafted=40 cycles=45 emitted=63
+[ncx] spec: pred 0/0 accepted, lookup 1/1 accepted, 64 tokens in 2177 ms
+[pp-pool] prefill chunk 4096 (super 16384, S=4, decode 1024): 1.36 GiB borrowed from 711 hot slots (711 evicted, 28%), 141 stg groups, 1 ms
+[pp-pool] + 64 staging slots (0.20 GiB), scratch region now 192 slots (96/half)
+[kv] ctx 32768: KV mapped 0.266 GiB, GPU used 11.88 GiB
+[pp-pool] restored 711 experts (0 reused untouched, zero copy), 69 ms issue (prefill 17.25s since begin)
+[pp-pool] PCIe during the prefill: 107.09 GiB of expert slabs uploaded in 17.18s = 6.23 GiB/s (6.69 GB/s) average, 50668 expert copies
+[ncx] MTP_STATS used=44 accepted=15 drafted=44 cycles=47 emitted=63
+[ncx] spec: pred 0/0 accepted, lookup 1/2 accepted, 64 tokens in 1598 ms
+[pp-pool] prefill chunk 4096 (super 16384, S=4, decode 1024): 1.36 GiB borrowed from 711 hot slots (711 evicted, 28%), 140 stg groups, 1 ms
+[pp-pool] + 64 staging slots (0.20 GiB), scratch region now 192 slots (96/half)
+[kv] ctx 81920: KV mapped 0.547 GiB, GPU used 12.16 GiB
+[kv] ctx 126976: KV mapped 0.828 GiB, GPU used 12.44 GiB
+[pp-pool] restored 711 experts (0 reused untouched, zero copy), 70 ms issue (prefill 69.35s since begin)
+[pp-pool] PCIe during the prefill: 240.96 GiB of expert slabs uploaded in 69.28s = 3.48 GiB/s (3.73 GB/s) average, 114003 expert copies
+[ncx] MTP_STATS used=44 accepted=15 drafted=45 cycles=47 emitted=63
+[ncx] spec: pred 0/0 accepted, lookup 1/2 accepted, 64 tokens in 1640 ms
+[kv] reset: KV unmapped 0.875 GiB, GPU used 11.61 GiB
+[ncx] MTP_STATS used=10 accepted=4 drafted=10 cycles=11 emitted=15
+Warning: Resource leak detected by SharedSignalPool, 820 Signals leaked.

@@ -1,0 +1,751 @@
+{
+  "tag": "g2_256k_kfp8v4_r64",
+  "depth": "256k",
+  "prefix_len": 262144,
+  "effort": "low",
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "kv_requested": "kfp8v4",
+  "kv_k": null,
+  "kv_v": null,
+  "idx_k": "fp8_g64",
+  "kv_rot": 64,
+  "kv_config_requested": {
+    "kv": "kfp8v4",
+    "k": "fp8",
+    "v": "q4_0",
+    "idx_k": "fp8_g64",
+    "rot": 64
+  },
+  "extra_env": [],
+  "engine_args": [
+    "--ctx",
+    "524288",
+    "--dmtp5",
+    "<MODEL_DIR>/NemoChonk-Nano-95B-A7B-DMTP5.strata",
+    "--spec",
+    "1"
+  ],
+  "results": [
+    {
+      "qid": "S1_near_collision",
+      "seed": 101,
+      "reused": 262144,
+      "gen_tokens": 1536,
+      "tg_tok_s": 57.52,
+      "finish": "length",
+      "wall_s": 27.48,
+      "grade": {
+        "pass": false,
+        "score": 0.0,
+        "checks": {
+          "NODE_A7_SLOT_04": false,
+          "NODE_C3_SLOT_21": false,
+          "NODE_E5_SLOT_36": false,
+          "NODE_B9_SLOT_50": false,
+          "NODE_D2_SLOT_18": false,
+          "first": false,
+          "sum": false
+        },
+        "errors": {
+          "NODE_A7_SLOT_04": "missing",
+          "NODE_C3_SLOT_21": "missing",
+          "NODE_E5_SLOT_36": "missing",
+          "NODE_B9_SLOT_50": "missing",
+          "NODE_D2_SLOT_18": "missing",
+          "first": "missing"
+        },
+        "unterminated_think": true,
+        "loop": false,
+        "garbled": false
+      },
+      "full_text": "[THINK]I need solve carefully. Should parse all state updates chronological, latest values 5 keys sum, first F1 slot72. Should have exact integers. Should inspect occurrences. I have huge doc. Should enumerate relevant keys.\n\nI should go through provided text sequentially and collect.\n\nNODE_A7_SLOT_04 occurrences:\n1 in own_rows? Actually [STATE_UPDATE] after ling32 around sk_rows_fast: key NODE_A7_SLOT_04 value=65411.\n2 dpct blas: get_linear_idx_map col32_2r... [STATE_UPDATE] key=NODE_B9... not A7. Another A7 at native_mmvq iq4 xs: key=NODE_A7_SLOT_04 value=59207.\n3 mrope: key=NODE_A7_SLOT_04 value=58181.\n4 gguf_expert_source mirror loop: key=NODE_A7_SLOT_04 value=10665.\n5 exchange? B9. \n6 store.hpp: key=NODE_A7_SLOT_14 value=56107.\n7 run.py: key=NODE_A7_SLOT_04 value=44900.\n8 perhaps elsewhere.\n9 fused test: key=NODE_A7_SLOT_14 etc.\n10 test_models_move A7_14.\n11 test_setup_qwen4? A7_SLOT_38.\n12 q4 lite etc.\nLatest A7_SLOT_04 likely 44900? Should check other occurrences after run.py. Search mentally through doc: A7_SLOT_04 appears in native_mmvq, mrope, gguf, run.py. Could be no later. So 44900.\n\nNODE_C3_SLOT_21 occurrences:\n- ling32-real-run.py after imports: key NODE_F1_SLOT_77 80068; later [STATE_UPDATE] key=NODE_C3_SLOT_21 value=96064 before OWN_DIR.\n- later app host etc? terminal image resize F1...\n- test_tool_name_prefix F1...\n- test_tool_corpus C3 slot21 value=50124 in duplicate array.\n- gguf source C3 slot21 value=88696 at device_alias.\n- perhaps later no.\nLatest =88696 likely.\n\nNODE_E5_SLOT_36 occurrences:\n- split kernels.hpp: at gdn_core_lanes [STATE_UPDATE] key=NODE_E5_SLOT_36 value=37662.\n- shared_expert_parity comments: key=NODE_E5_SLOT_36 value=25149 near S2 decode; later value=17683 after cx0. \n- kv_mkids: key=NODE_E5_SLOT_36 value=72279.\n- qsa_select_bench: key=NODE_E5_SLOT_36 value=34000 near cells diff.\n- gr_parity? no E5.\n- test_setup_qwen4? no.\n- DFlash serve? no.\n- fused test? no.\n- models move? no.\nLatest likely 34000 (after 72279? Should order: shared_expert before q4 config, qsa bench, ring idx cfg, sysinfo, shared expert? I'll track exact order: user bundle sequence. E5_36 first in split kernels, then shared_expert 25149, kv_mkids 72279, qsa_select_bench 34000. Yes latest 34000.\n\nNODE_B9_SLOT_50 occurrences:\n- dpct set_buffer: key=NODE_B9_SLOT_50 value=60623.\n- qsa_gfx test? B9_SLOT_50 value=21889.\n- gguf source exchange: B9_SLOT_50 value=55056.\n- nemo codecs encode mxfp4: B9_SLOT_50 value=89495.\n- qsa bench: B9_SLOT_50 value=82203.\n- shared_expert: B9_SLOT_50 value=17728 near declarations; later B9_SLOT_50 value=80042 wide Q8.\n- test_setup_qwen4: B9_SLOT_50 value=66869 in engine log? Actually engine log before ring kv etc: key NODE_B9_SLOT_50 value=66869.\n- later no B9_50? fused test no. models move no. test setup qwen4 no B9_50 except earlier 87139 B9_05. So latest=80042? Should order: shared_expert 80042 appears before docs qwen4 3090 and test setup etc. Engine log 66869 after test setup? I'll map: shared_expert file then docs 2026-12-04 results, fused test, models move, locales, dflash2, gr_parity, docs long, engine log (66869), ring_idx_copy, app docs, tap plan, sampler, rope test, metal, rubric, initial, test setup qwen4 (huge), ple reader. So 66869 after 80042. latest 66869.\n\nNODE_D2_SLOT_18 occurrences:\n- pp-ks-k24: D2_SLOT_18 79649.\n- test_setup_download_tail: D2_SLOT_18 37609.\n- dflash2 serve_test: D2_SLOT_19 82228 (different).\n- test_setup_qwen4: D2_SLOT_18 96418 in each quant installs.\n- later GgufBuild etc D2_SLOT_81 etc. So latest 96418.\n\nSum = 44900 + 88696 + 34000 + 66869 + 96418. Compute: 44900+88696=133596. +34000=167596. +66869=234465. +96418=330883. Should verify.\n\nFIRST NODE_F1_SLOT_72 earliest occurrence: ling32 rows_fast: [STATE_UPDATE] key=NODE_F1_SLOT_72 value=46364 in mrope? Wait first F1_72 occurs in engine/src/ling32/ling32_cpu_expert.cpp near L32_STEP? It had [STATE_UPDATE] key=NODE_D3_SLOT_04 65411, no F1. First F1_72 in mrope.hpp: [STATE_UPDATE] key=NODE_F1_SLOT_72 value=46364. But earlier in own bundle before that: run_all no, own rows no, terminal test no, gguf no, bf16 no, verify no, README no, ling32 has F1_77 and C3, dpct no F1, native_mmvq no F1, mrope yes 46364. So first =46364. Make sure there is F1 slot72 earlier in ling32? Looking: at end sk_rows_fast [STATE_UPDATE] key=NODE_D3_SLOT_04, then after out etc no. ling32 real run F1_77. So yes 46364.\n\nShould be absolutely accurate latest values. I'll systematically scan all occurrences of target keys in full prompt to ensure no missed late. I can use mental grep but no tools. I'll reread relevant segments in order.\n\nInitial:\nrun_all no state.\nown_rows no.\nterminal mac no state.\ngguf no state.\nbf16 no.\nverify no.\nREADME no.\nling32:\n[STATE_UPDATE] key=NODE_D"
+    },
+    {
+      "qid": "S1_near_collision",
+      "seed": 202,
+      "reused": 262144,
+      "gen_tokens": 1536,
+      "tg_tok_s": 60.04,
+      "finish": "length",
+      "wall_s": 26.33,
+      "grade": {
+        "pass": false,
+        "score": 0.0,
+        "checks": {
+          "NODE_A7_SLOT_04": false,
+          "NODE_C3_SLOT_21": false,
+          "NODE_E5_SLOT_36": false,
+          "NODE_B9_SLOT_50": false,
+          "NODE_D2_SLOT_18": false,
+          "first": false,
+          "sum": false
+        },
+        "errors": {
+          "NODE_A7_SLOT_04": "missing",
+          "NODE_C3_SLOT_21": "missing",
+          "NODE_E5_SLOT_36": "missing",
+          "NODE_B9_SLOT_50": "missing",
+          "NODE_D2_SLOT_18": "missing",
+          "first": "missing"
+        },
+        "unterminated_think": true,
+        "loop": false,
+        "garbled": false
+      },
+      "full_text": "[THINK]I need extract latest values of keys, first F1, sum. Should carefully scan entire document sequence. I have visible records. Should track.\n\nTarget:\nNODE_A7_SLOT_04 occurrences:\nin mrope [STATE] value=83085? I'll list:\n- native_mmvq.hpp [STATE_UPDATE] key=NODE_A7_SLOT_04 value=59207\n- mrope [STATE_UPDATE] key=NODE_A7_SLOT_04 value=58181\n- blas [STATE_UPDATE] key=NODE_A7_SLOT_04 value=32952\n- split store [STATE_UPDATE] key=NODE_A7_SLOT_04 value=56107\n- gguf_expert_source [STATE_UPDATE] key=NODE_A7_SLOT_04 value=10665 (also other keys)\n- test_setup qwen4? [STATE] key=NODE_A7_SLOT_14 etc.\n- fused tile [STATE] key=NODE_A7_SLOT_14 value=21782, =52567\n- ring macros [STATE] key=NODE_A7_SLOT_14\n- test mac? NODE_A7_SLOT_47\n- ring_cfg? no\n- test_models_move [STATE] key=NODE_A7_SLOT_14 value=38098\n- perhaps latest A7_SLOT_04 =10665. Should check later any A7_SLOT_04 in annotations? first annotations doc no. ui fr PR no. test corpus A7? NODE_A7_SLOT_04 value=44900 in run.py? Actually run.py [STATE_UPDATE] key=NODE_A7_SLOT_04 value=44900 (yes after model_name args). chronological: native 59207, mrope 58181, blas 32952, store 56107, expert 10665, run.py 44900 later? Should order: run.py appears before nemo chonk etc, then test corpus etc. I'll map accurately. The document order:\n1 run_all\n2 avx\n3 mac test\n4 gguf\n5 mi50\n6 bf16\n7 verify\n8 README rx\n9 ling32\n10 image resize\n11 blas\n12 isa guard\n13 native mmvq (A7=59207)\n14 mrope (A7=58181)\n15 OP101\n16 annotations\n17 tqp\n18 setup menu\n19 native router\n20 store (A7=56107)\n21 qsa\n22 matrix\n23 tool prefix\n24 config json\n25 ring dispatch26 iq grid\n27 source layout\n28 ui fr\n29 tool corpus\n30 q4 batch\n31 config\n32 gguf expert (A7=10665)\n33 B60 log\n34 pool\n35 desktop\n36 run.py (A7=44900)\n37 ring idx\n38 gdn\n39 variants\n40 run2 json\n41 split kernels\n42 share own\n43 nemochonk\n44 split hcsplit\n45 nemo codecs\n46 OP124\n47 ring macros\n48 gh es\n49 pp ks\n50 hc\n51 gui fr\n52 rtx3090 README\n53 inkling vision\n54 gpt2\n55 dmg pt\n56 build cfg\n57 mixers\n58 grovemoe\n59 nvfp4\n60 download tail\n61 faulthandler\n62 custom\n63 vision json\n64 web ime\n65 kv mkids\n66 build txt\n67 qsa bench\n68 sysinfo\n69 shared expert\n70 results json\n71 fused tile\n72 OP131\n73 OP138\n74 models move\n75 ui de\n76 dflash serve\n77 gr parity\n78 OP145\n79 test setup qwen4 (long)\n80 ple reader\n81 OP145 actually before test setup? OP145 inside test setup after cli. Fine.\n82 ring kv etc etc later.\n83 engine log\n84 ring idx copy\n85 app readme\n86 tap plan\n87 sampler\n88 rope sycl\n89 shared kv\n90 rubric\n91 initial status\n92 test setup? Wait test setup qwen4 was earlier. Should have exact ordering: initial status before test setup qwen4 yes.\n93 ple reader after test setup.\n94 ring kv? etc.\n\nA7_SLOT_04 latest =44900 at run.py. Any later A7_SLOT_04? fused tile mostly A7_SLOT_14. test setup qwen4 A7_SLOT_38, 57. No. So 44900.\n\nNODE_C3_SLOT_21 occurrences:\n- ling32-real-run [STATE] key C3_SLOT_21 value=96064\n- B60 log [STATE] key C3_SLOT_21 value=88696\n- tool corpus? C3_SLOT_21 value=50124\n- test setup qwen4? C3_SLOT_27, C3_SLOT_12 etc.\n- samplercpp [STATE] key C3_SLOT_21 value=29803 (later)\n- perhaps fused tile C3_SLOT_21 value=98967 in hc (earlier)\n- C3_SLOT_21 value=22990 in ling32 real run earlier? Yes duplicate after 96064.\n- latest likely sampler 29803. Any later C3_SLOT_21 in test setup? no C3_SLOT_21 perhaps grep mentally: test setup has C3_SLOT_27=38958, C3_SLOT_12=64673, C3_SLOT_57=47837. None. So 29803.\n\nNODE_E5_SLOT_36 occurrences:\n- split kernels [STATE] key E5_SLOT_36 value=37662\n- test nemochonk? E5_SLOT_24, 63, 38 etc.\n- shared_expert [STATE] key E5_SLOT_36 value=25149\n- kv mkids E5_SLOT_36=72279\n- ring_idx_copy? E5_SLOT_36=34000 in qsa bench (earlier)\n- latest 25149? Order: shared expert after qsa bench? qsa bench at 67, shared at 69, so 25149 later. kv mkids at 64 before qsa. split at 41. Latest 25149. Any later E5_SLOT_36 in test setup qwen4? no. So 25149.\n\nNODE_B9_SLOT_50 occurrences many:\n- blas [STATE] key B9_SLOT_50 value=55176\n- tqp [STATE] key B9_SLOT_50 value=67523? Actually B4_SLOT_23, B2_SLOT_50=90473. qsa B9_SLOT_50=21889.\n- gguf expert B9_SLOT_50=55056\n- engine log [STATE] key B9_SLOT_50 value=66869\n- shared expert [STATE] key B9_SLOT_50 value=17728 (near device allocations), also B9_SLOT_50=80042 later, B9_SLOT_05=27321 etc.\n- results json B9_SLOT_51=69966.\n- test setup qwen4? B9_SLOT_50 perhaps no, B9_SLOT_05"
+    },
+    {
+      "qid": "S1_near_collision",
+      "seed": 303,
+      "reused": 262144,
+      "gen_tokens": 821,
+      "tg_tok_s": 57.51,
+      "finish": "stop",
+      "wall_s": 15.01,
+      "grade": {
+        "pass": false,
+        "score": 0.1429,
+        "checks": {
+          "NODE_A7_SLOT_04": false,
+          "NODE_C3_SLOT_21": false,
+          "NODE_E5_SLOT_36": false,
+          "NODE_B9_SLOT_50": false,
+          "NODE_D2_SLOT_18": false,
+          "first": true,
+          "sum": false
+        },
+        "errors": {
+          "NODE_A7_SLOT_04": "stale_version",
+          "NODE_C3_SLOT_21": "look_alike_key",
+          "NODE_E5_SLOT_36": "stale_version",
+          "NODE_B9_SLOT_50": "look_alike_key",
+          "NODE_D2_SLOT_18": "look_alike_key"
+        },
+        "unterminated_think": false,
+        "loop": false,
+        "garbled": false
+      },
+      "full_text": "[THINK]I need answer extract latest values for 5 keys, first F1, sum. Should carefully scan provided long doc. Should track.\n\nI have many state updates interleaved. Should identify latest occurrence each.\n\nKeys:\nNODE_A7_SLOT_04 occurrences:\nfirst in dpct at line around \"case COMBINE...\" value=32952? I'll list:\n1 engine dpct: [STATE_UPDATE] key=NODE_A7_SLOT_04 value=32952\n2 native_mmvq: key NODE_A7_SLOT_04 value=59207\n3 mrope: key NODE_A7_SLOT_04 value=58181\n4 gguf_expert_source: key NODE_A7_SLOT_04 value=10665\n5 run.py: key NODE_A7_SLOT_04 value=44900\nPossibly no later? Should scan all. At end perhaps none. So latest 44900 likely. Check ring etc. I saw all. Yes.\n\nNODE_C3_SLOT_21:\n1 ling32-real-run early value=96064\n2 later value=50124 in tool_corpus\n3 gguf_expert_source value=88696\n4 fused_tile_rule_test value=23898\n5 test_setup_qwen4 value=25832\n6 test_setup_qwen4 value=38958\nLatest 38958. Should check any after? no.\n\nNODE_E5_SLOT_36:\n1 split/kernels.hpp value=37662\n2 shared_expert_parity value=25149\n3 ring_idx_cfg.h value=34000\n4 test_setup_qwen4? no E5 slot? perhaps none. latest 34000. Check earlier ring dispatch value 72279 different. yes.\n\nNODE_B9_SLOT_50:\n1 dpct scale_d non-USM [PROFILE no] key NODE_B9_SLOT_50 value=60623\n2 tqp_parity value=90473\n3 qsa_select_bench value=82203\n4 gguf_expert_source value=55056\n5 shared_expert_parity value=80042\n6 test_setup_qwen4 value=87139\n7 engine log value=66869\nLatest 87139? Order: engine log after test_setup_qwen4? Document order: test_setup_qwen4 appears near end after engine log, yes latest 87139. Check perhaps later no. yes.\n\nNODE_D2_SLOT_18:\n1 ling32-real-run value=79003\n2 ling32-real-run later value=22990\n3 test_setup_download_tail value=37609\n4 modelspmove value=79649? That's D2 in pp-ks earlier before move? Order: pp-ks D2 79649 before models move. models_move value 88899 is E5.\n5 test_setup_qwen4 value=42595 (Intel)\n6 test_setup_qwen4 value=96418\n7 test_setup_qwen4 value=57033\nLatest 57033. Should check.\nFIRST NODE_F1_SLOT_72: first occurrence in mrope file value=46364. There are later but first 46364. Sum 44900+38958+34000+87139+57033 = compute: 44900+38958=83858; +34000=117858; +87139=204997; +57033=262030. Should have exact 7 lines only likely. Ensure latest A7 44900. I'll thoroughly verify no hidden truncations? I read entire. Respond exactly.[/THINK]NODE_A7_SLOT_04=44900\nNODE_C3_SLOT_21=38958\nNODE_E5_SLOT_36=34000\nNODE_B9_SLOT_50=87139\nNODE_D2_SLOT_18=57033\nFIRST NODE_F1_SLOT_72=46364\nSUM=262030</s>"
+    },
+    {
+      "qid": "S1_near_collision",
+      "seed": 404,
+      "reused": 262144,
+      "gen_tokens": 1536,
+      "tg_tok_s": 55.2,
+      "finish": "length",
+      "wall_s": 28.54,
+      "grade": {
+        "pass": false,
+        "score": 0.0,
+        "checks": {
+          "NODE_A7_SLOT_04": false,
+          "NODE_C3_SLOT_21": false,
+          "NODE_E5_SLOT_36": false,
+          "NODE_B9_SLOT_50": false,
+          "NODE_D2_SLOT_18": false,
+          "first": false,
+          "sum": false
+        },
+        "errors": {
+          "NODE_A7_SLOT_04": "missing",
+          "NODE_C3_SLOT_21": "missing",
+          "NODE_E5_SLOT_36": "missing",
+          "NODE_B9_SLOT_50": "missing",
+          "NODE_D2_SLOT_18": "missing",
+          "first": "missing"
+        },
+        "unterminated_think": true,
+        "loop": false,
+        "garbled": false
+      },
+      "full_text": "[THINK]I need carefully parse all state updates in long document in order, get latest per five keys, first F1_SLOT_72, sum exact. I'll output exactly 7 lines. Should scan meticulously. I have many records. Should track values.\n\nKeys:\nNODE_A7_SLOT_04 occurrences:\n1 in own_rows? no\n- ling32_cpu_expert after L32_STEP: [STATE_UPDATE] key=NODE_A7_SLOT_04 value=58181\n- dpct blas: value=59207\n- store.hpp value=56107\n- ring_idx_dispatch? value=32952? That's NODE_A7_SLOT_04 in dpct get_linear idx first occurrence value=32952. I'll list in order:\nAt own_rows none.\ncpu ling32: 58181.\ndpct header: initial scale value=55176 A9, get_linear first A7=32952.\nsecond A7=59207.\nstore A7=56107.\nkernels.hpp near end A7=44900.\nsplit sycl kernels: A7=83085 earlier? Wait order: native_mmvq etc before mrope. Actually dpct 59207, native_mmvq A7=83085, mrope A7=58181, then annotations etc. gguf_expert_source A7=10665. run? 2026-10-09 b variants A7=84488? key C8. Fused tile A7=27748, A7=52567, etc later. Should latest A7 in fused_tile_rule at very end: [STATE_UPDATE] key=NODE_A7_SLOT_14 etc not 04. Last A7_SLOT_04 in fused tile: after IQ2 list? value=21782? That's A7_SLOT_14. I'll systematically scan all A7_SLOT_04 occurrences from document:\n- dpct scale_new... get_linear_idx_map col,row: 32952\n- native_mmvq: 59207\n- mrope: 58181 (also later another 58181? in mrope_pos value=58181 yes)\n- kernels.hpp split: 83085\n- split store: 56107\n- gguf_expert_source: 10665\n- q4lite? 44900 in run.py\n- fused_tile_rule: 27748, 52567? fused tile has A7_SLOT_14, A7_SLOT_04 21782, A7_SLOT_04 52567\n- shared_expert_parity: A7_SLOT_04 78445\nPerhaps later no A7_04. Latest 52567 likely. Should confirm order: shared_expert before fused_tile yes fused tile later than many. A7=52567 after q36 gfx12 near end fused tile. Then A7_SLOT_14 52567? actual: [STATE_UPDATE] key=NODE_A7_SLOT_14 value=52567. Wait check exact: in user near end:\n[STATE_UPDATE] key=NODE_A7_SLOT_14 value=52567\n    // Turing...\nSo A7_SLOT_04 last was 21782 at default rule. Also earlier 27748. Latest 21782. Should be careful.\n\nNODE_C3_SLOT_21:\n- ling32-real-run multiple: 96064 early, 75345, 88696 in gguf_expert, 79003? C? etc. Many:\n  - app ling32: 96064\n  - dpct? no\n  - q4_batch etc C? \n  - gguf_expert: 88696\n  - fused tile? no C3_21 until end? At q4 etc: NODE_C3_SLOT_12 etc.\n  - test_setup_qwen4 near end: NODE_C3_SLOT_27 38958, C3_SLOT_57 etc. No C3_21 perhaps latest 88696.\nBut also own_rows no. ling32 script C3 96064. gguf_expert 88696. So latest 88696.\nNODE_E5_SLOT_36:\n- split sycl kernels: value=37662 near gdn_core_lanes. \n- test? kv_mkids value=72279.\n- shared_expert_parity first: 25149.\n- ring config? etc.\n- fused_tile? no E5_36.\nLatest likely 72279 in engine/tests/qwen4/kv/kv_mkids.py, which occurs after shared_expert and fused tile? I'll order: kv_mkids before docs 2026-12-06 and app etc. Then fused_tile. After kv_mkids, no E5_36? engine metal tests no. rubric no. initial status no. setup qwen4 no E5_36. ple_reader no. So latest 72279.\nNODE_B9_SLOT_50:\nMany:\n- dpct scale_d: 68838? key C8 etc; B9 60623 earlier.\n- gguf? B9 55056\n- qsa bench E7 etc\n- fused? B9 in shared expert 80042\n- test setup qwen4 no B9_50? yes NODE_B9_SLOT_50 value=66869 in engine-log before fused? Actually engine-log occurs later than setup? File order: setup qwen4 before engine log? Provided: fused tile -> models move -> locales -> dflash -> metal -> docs -> app -> tap -> sampler -> rope -> shared kv -> rubric -> initial -> setup qwen4 -> ple_reader end. Engine log was before dflash etc. B9_50 66869 there. shared_expert 80042 after? Order shared_expert was much earlier than fused tile, engine log after rubric. So latest B9_50 = 66869? Should check setup qwen4 B9? It has B9_SLOT_05 etc no 50. ple_reader none. So latest 66869.\nNODE_D2_SLOT_18:\nOccurrences:\n- run.py C? NODE_D3 etc. \n- q4 batch? no\n- docs pp ks: D2=79649\n- models move: D? no D2_39 etc\n- test_setup_qwen4: D2_SLOT_18 value=37609, 96418, 41479, 57033. Latest 57033 likely.\nOther D2_18 in app? dpct? no.\nAlso ling32 D2=79003. pp ks 79649. test setup download tail D2=37609. setup qwen4 D2=96418 then 41479 then 57033. Latest 57033.\nSum 21782 + 88696 + 72279 + 66869 + 57033 = compute:\n21782+88696=110478.\n+72279=182757.\n+66869=249626.\n+57033=306659.\nFirst F1_SLOT_72:\n- ling32_cpu_expert? no F1_27 etc.\n- dpct no.\n- native_mmvq B0 etc.\n- mrope: key F1_SLOT_72"
+    },
+    {
+      "qid": "S1_near_collision",
+      "seed": 505,
+      "reused": 262144,
+      "gen_tokens": 662,
+      "tg_tok_s": 58.19,
+      "finish": "stop",
+      "wall_s": 12.11,
+      "grade": {
+        "pass": false,
+        "score": 0.1429,
+        "checks": {
+          "NODE_A7_SLOT_04": false,
+          "NODE_C3_SLOT_21": false,
+          "NODE_E5_SLOT_36": false,
+          "NODE_B9_SLOT_50": false,
+          "NODE_D2_SLOT_18": false,
+          "first": true,
+          "sum": false
+        },
+        "errors": {
+          "NODE_A7_SLOT_04": "look_alike_key",
+          "NODE_C3_SLOT_21": "look_alike_key",
+          "NODE_E5_SLOT_36": "stale_version",
+          "NODE_B9_SLOT_50": "stale_version",
+          "NODE_D2_SLOT_18": "look_alike_key"
+        },
+        "unterminated_think": false,
+        "loop": false,
+        "garbled": false
+      },
+      "full_text": "[THINK]I need compute carefully. Should parse all occurrences in order, latest for five keys, first F1. Should sum. I'll enumerate occurrences.\n\nNODE_A7_SLOT_04:\n1 blas 32952\n2 native_mmvq 59207\n3 gguf source 10665\n4 test fused 21782\n5 fused later 52567\nPerhaps others? Search mentally provided. At end no. Latest 52567.\n\nNODE_C3_SLOT_21:\n1 ling script 96064\n2 gguf source 88696\n3 q4 batch? C3? no.\n4 tool corpus 50124\n5 shared expert 65118\n6 nemo codecs 15679\n7 fused test 23898\n8 test setup qwen4 38958\nPerhaps exact. Latest 38958.\n\nNODE_E5_SLOT_36:\n1 image? initial? \n- native_mmvq? no.\n- split kernels 37662\n- fused? \n- qsa bench 34000\n- shared expert comment 25149\n- engine engine log 48364\n- test setup qwen4? E5_SLOT_63 etc no.\nLatest 37662? Should check any later E5_SLOT_36 in fused test? I see [STATE_UPDATE] key=NODE_E5_SLOT_63, etc. So latest 37662.\n\nNODE_B9_SLOT_50:\n1 blas 60623\n2 gguf? B9_SLOT_50 55056\n3 shared expert 80042\n4 setup qwen4? no B9 many 05, 69, etc.\nLatest 80042.\n\nNODE_D2_SLOT_18:\n1 ling script 79003\n2 tool corpus? no\n3 q4 bench? \n4 run_all? \n5 test setup qwen4 41479\n6 ConfigAndCatalog 57033\nLatest 57033.\n\nFirst NODE_F1_SLOT_72:\nFirst occurrence in mrope file 46364. Yes earlier state in mrope: [STATE_UPDATE] key=NODE_F1_SLOT_72 value=46364. First. Others 58181 A7, 93644 etc.\n\nSum = 52567 + 38958 = 91525. +37662 = 129187. +80042 = 209229. +57033 = 266262. Should verify. 52,567+38,958=91,525 yes. +37,662=129,187. +80,042=209,229. +57,033=266,262.\n\nI'll output exactly 7 lines, values no extra. Ensure D2 latest perhaps test_setup at 57033 yes. NODE_A7 52567. Done.[/THINK]NODE_A7_SLOT_04=52567\nNODE_C3_SLOT_21=38958\nNODE_E5_SLOT_36=37662\nNODE_B9_SLOT_50=80042\nNODE_D2_SLOT_18=57033\nFIRST NODE_F1_SLOT_72=46364\nSUM=266262</s>"
+    },
+    {
+      "qid": "S2_four_hop_bug",
+      "seed": 101,
+      "reused": 262144,
+      "gen_tokens": 653,
+      "tg_tok_s": 62.25,
+      "finish": "stop",
+      "wall_s": 11.19,
+      "grade": {
+        "pass": true,
+        "score": 1.0,
+        "checks": {
+          "hop1": true,
+          "hop2": true,
+          "hop3": true,
+          "fix3": true,
+          "hop4": true,
+          "row_stride_elems": true
+        },
+        "errors": {},
+        "unterminated_think": false,
+        "loop": false,
+        "garbled": false
+      },
+      "full_text": "[THINK]I need solve. Should carefully trace four files. I'll output exact lines with values. I have dispatcher dispatch_kv_ring passes plan.num_attention_heads instead of num_kv_heads to RING_LAUNCH_KV. Macro RING_LAUNCH_KV(DST,SRC,NKV,HDIM,NTOK,STREAM) calls make_ring_kv_cfg((HDIM),(NKV)) swapped expected make_ring_kv_cfg(kv_heads, head_dim) signature int kv_heads,int head_dim. So calls make_ring_kv_cfg(HDIM,NKV) with swapped args. Config factory struct fields kv_heads, head_dim, pad_elems, row_stride_elems,row_stride_bytes. c.pad_elems = (kRingAlignBytes - (head_dim * sizeof(uint16_t)) % kRingAlignBytes) % kRingAlignBytes; this is bytes assigned to elems, wrong unit. Correct assignment c.pad_elems = (kRingAlignBytes - (head_dim * sizeof(uint16_t)) % kRingAlignBytes) % kRingAlignBytes / sizeof(uint16_t); or ((kRingAlignBytes - ...)%...)/sizeof(uint16_t). Kernel indexes dst[row * cfg.row_stride_bytes + lane] but row_stride_bytes bytes and pointer uint16_t so must row_stride_elems. Plan num_attention_heads=32 num_kv_heads=8 head_dim=104 chunk=256. After fixes row stride: head_dim 104*2=208 bytes, modulo 64 =16, 64-16=48 %64=48 bytes /2=24 elems. row_stride_elems=128. Should have exact format HOP1 etc.\n\nHOP1=num_attention_heads -> num_kv_heads perhaps \"plan.num_attention_heads\" etc. HOP2=RING_LAUNCH_KV -> make_ring_kv_cfg. HOP3=pad_elems. FIX3 assignment one line exact. HOP4=row_stride_bytes -> row_stride_elems. ROW_STRIDE_ELEMS=128.\n\nMake sure macro swapped: RING_LAUNCH_KV invoked with NKV=32 wrong due dispatcher, after HOP1 8. macro calls make_ring_kv_cfg((HDIM),(NKV)) = (104,8), function expects (kv_heads,head_dim) = (104,8), wrong. Correct macro call make_ring_kv_cfg((NKV),(HDIM)). Respond exactly lines no extra.[/THINK]HOP1=plan.num_attention_heads -> plan.num_kv_heads\nHOP2=RING_LAUNCH_KV -> make_ring_kv_cfg\nHOP3=pad_elems\nFIX3=c.pad_elems = (kRingAlignBytes - (head_dim * sizeof(uint16_t)) % kRingAlignBytes) % kRingAlignBytes / sizeof(uint16_t);\nHOP4=row_stride_bytes -> row_stride_elems\nROW_STRIDE_ELEMS=128</s>"
+    },
+    {
+      "qid": "S2_four_hop_bug",
+      "seed": 202,
+      "reused": 262144,
+      "gen_tokens": 775,
+      "tg_tok_s": 62.33,
+      "finish": "stop",
+      "wall_s": 13.12,
+      "grade": {
+        "pass": true,
+        "score": 1.0,
+        "checks": {
+          "hop1": true,
+          "hop2": true,
+          "hop3": true,
+          "fix3": true,
+          "hop4": true,
+          "row_stride_elems": true
+        },
+        "errors": {},
+        "unterminated_think": false,
+        "loop": false,
+        "garbled": false
+      },
+      "full_text": "[THINK]I need respond based repository. Should analyze ring KV path. Should have exact defects four. Should follow dispatch_kv_ring -> RING_LAUNCH_KV -> make_ring_kv_cfg -> k_ring_kv_copy. Other indexer ring not confuse.\n\nI have ring_dispatch.cpp:\nvoid dispatch_kv_ring(const RingPlan& plan, uint16_t* ring, const uint16_t* src, hipStream_t stream) {\n    RING_LAUNCH_KV(ring, src, plan.num_attention_heads, plan.head_dim, plan.chunk_tokens, stream);\n}\nPlan num_attention_heads=32 num_kv_heads=8 head_dim104 chunk256.\nMacro arg order destination source head count head dimension tokens stream. Dispatcher passes plan.num_attention_heads but should num_kv_heads. HOP1.\n\nmake_ring_kv_cfg(int kv_heads,int head_dim):\nc.pad_elems = (kRingAlignBytes - (head_dim * sizeof(uint16_t)) % kRingAlignBytes) % kRingAlignBytes;\nThis unit mismatch: head_dim*2 =208 mod64=16, (64-16)%64=48 bytes, assigned pad_elems=48 but should elements / sizeof uint16 =24. Correct assignment c.pad_elems = (kRingAlignBytes - ...)/sizeof(uint16_t) perhaps exact one line: c.pad_elems = ((kRingAlignBytes - (head_dim * sizeof(uint16_t)) % kRingAlignBytes) % kRingAlignBytes) / sizeof(uint16_t);\nrow_stride_elems=128, bytes256. HOP2 macro RING_LAUNCH_KV -> make_ring_kv_cfg with swapped arguments? Macro:\nconst RingKvCfg cfg_ = make_ring_kv_cfg((HDIM), (NKV)); calls make_ring_kv_cfg((HDIM),(NKV)) but signature kv_heads,head_dim. Should make_ring_kv_cfg((NKV),(HDIM)). HOP2.\n\nHOP4 kernel indexes with row * cfg.row_stride_bytes + lane -> must row_stride_elems. Also src? Kernel dst row * cfg.row_stride_bytes + lane wrong unit. HOP4=<field kernel indexes with> -> <field must use> = row_stride_bytes -> row_stride_elems.\n\nCompute row stride after fixes: head_dim104 + pad24 =128. I'll output exactly lines end. Could include brief explanation? User says end answer exactly lines. I can just six lines. Ensure HOP3 field pad_elems receives wrong unit. FIX3 one line corrected C++ assignment. HOP1 wrong member dispatcher passes -> correct member. Format num_attention_heads -> num_kv_heads. HOP2 macro name -> function it calls with swapped arguments = RING_LAUNCH_KV -> make_ring_kv_cfg. Could include argument swap? User specifies exact pattern. HOP3=pad_elems. FIX3 assignment. HOP4 row_stride_bytes -> row_stride_elems. ROW_STRIDE_ELEMS=128.\n\nPerhaps macro defect is arguments swapped, yes. Respond only.[/THINK]HOP1=num_attention_heads -> num_kv_heads\nHOP2=RING_LAUNCH_KV -> make_ring_kv_cfg\nHOP3=pad_elems\nFIX3=c.pad_elems = ((kRingAlignBytes - (head_dim * sizeof(uint16_t)) % kRingAlignBytes) % kRingAlignBytes) / sizeof(uint16_t);\nHOP4=row_stride_bytes -> row_stride_elems\nROW_STRIDE_ELEMS=128</s>"
+    },
+    {
+      "qid": "S2_four_hop_bug",
+      "seed": 303,
+      "reused": 262144,
+      "gen_tokens": 781,
+      "tg_tok_s": 62.81,
+      "finish": "stop",
+      "wall_s": 13.11,
+      "grade": {
+        "pass": false,
+        "score": 0.8333,
+        "checks": {
+          "hop1": true,
+          "hop2": true,
+          "hop3": false,
+          "fix3": true,
+          "hop4": true,
+          "row_stride_elems": true
+        },
+        "errors": {},
+        "unterminated_think": false,
+        "loop": false,
+        "garbled": false
+      },
+      "full_text": "[THINK]I need respond based repo. Should carefully trace four defects. Should understand dispatch_kv_ring in engine/src/nemochonk/ring/ring_dispatch.cpp:\n\nvoid dispatch_kv_ring(const RingPlan& plan, uint16_t* ring, const uint16_t* src, hipStream_t stream) {\n    RING_LAUNCH_KV(ring, src, plan.num_attention_heads, plan.head_dim, plan.chunk_tokens, stream);\n}\n\nMacro RING_LAUNCH_KV(DST,SRC,NNKV,HDIM,NTOK,STREAM):\nconst RingKvCfg cfg_ = make_ring_kv_cfg((HDIM), (NKV));\nhipLaunchKernelGGL(k_ring_kv_copy,... cfg_)\n\nFactory inline RingKvCfg make_ring_kv_cfg(int kv_heads,int head_dim) {\n c.kv_heads=kv_heads;\n c.head_dim=head_dim;\n c.pad_elems = (64 - (head_dim * sizeof(uint16_t)) %64)%64; // bytes\n c.row_stride_elems=head_dim+c.pad_elems; // wrong mixed units\n c.row_stride_bytes = c.row_stride_elems * sizeof(uint16_t);\n}\nKernel:\nconst size_t row = tok*cfg.kv_heads+h;\ndst[row * cfg.row_stride_bytes + lane] = src[row*cfg.head_dim+lane]; // row_stride_bytes pointer arithmetic wrong, should row_stride_elems.\n\nHOP1 wrong member dispatcher passes num_attention_heads -> num_kv_heads.\nHOP2 macro -> function swapped args: RING_LAUNCH_KV -> make_ring_kv_cfg(HDIM, NKV) reversed. I need phrase exact likely \"<macro name> -> <function it calls with swapped arguments>\" expected RING_LAUNCH_KV -> make_ring_kv_cfg (kv_heads/head_dim swapped). \nHOP3 config field row_stride_elems receives value wrong unit, pad_elems bytes.\nFIX3 c.row_stride_elems = head_dim + c.pad_elems / sizeof(uint16_t); one line.\nHOP4 kernel indexes row_stride_bytes -> row_stride_elems.\nROW_STRIDE_ELEMS plan head_dim104, pad_elems = (64 - 208%64)%64 = 208%64=16, (64-16)%64=48 bytes =24 elems. 104+24=128.\n\nMake sure exactly lines at end. Could just output lines. User says end exactly these lines. Should have no extra or explanation. Format:\nHOP1=num_attention_heads -> num_kv_heads\nHOP2=RING_LAUNCH_KV -> make_ring_kv_cfg (HDIM/NKV swapped)\nHOP3=row_stride_elems\nFIX3=c.row_stride_elems = head_dim + c.pad_elems / sizeof(uint16_t);\nHOP4=row_stride_bytes -> row_stride_elems\nROW_STRIDE_ELEMS=128\n\nCheck HOP2 angle format perhaps \"RING_LAUNCH_KV -> make_ring_kv_cfg(HDIM, NKV)\" good. Should have exactly one defect each. Respond concise.[/THINK]HOP1=num_attention_heads -> num_kv_heads\nHOP2=RING_LAUNCH_KV -> make_ring_kv_cfg with swapped HDIM/NKV arguments\nHOP3=row_stride_elems\nFIX3=c.row_stride_elems = head_dim + c.pad_elems / sizeof(uint16_t);\nHOP4=row_stride_bytes -> row_stride_elems\nROW_STRIDE_ELEMS=128</s>"
+    },
+    {
+      "qid": "S2_four_hop_bug",
+      "seed": 404,
+      "reused": 262144,
+      "gen_tokens": 853,
+      "tg_tok_s": 60.44,
+      "finish": "stop",
+      "wall_s": 14.8,
+      "grade": {
+        "pass": true,
+        "score": 1.0,
+        "checks": {
+          "hop1": true,
+          "hop2": true,
+          "hop3": true,
+          "fix3": true,
+          "hop4": true,
+          "row_stride_elems": true
+        },
+        "errors": {},
+        "unterminated_think": false,
+        "loop": false,
+        "garbled": false
+      },
+      "full_text": "[THINK]I need solve carefully. Should parse relevant four files: ring_dispatch.cpp, ring_macros.h, ring_cfg.h, ring_kv_copy.hip. Should identify defects each hop.\n\nI have plan:\nRingPlan num_attention_heads=32 num_kv_heads=8 head_dim=104 chunk_tokens=256.\ndispatch_kv_ring calls RING_LAUNCH_KV(ring, src, plan.num_attention_heads, plan.head_dim, plan.chunk_tokens, stream);\nMacro argument order destination, source, head count, head dimension, tokens, stream. #define RING_LAUNCH_KV(DST,SRC,NKV,HDIM,NTOK,STREAM) calls k_ring_kv_copy(..., make_ring_kv_cfg((HDIM),(NKV))). Factory signature make_ring_kv_cfg(int kv_heads,int head_dim), so swapped arguments. Dispatcher wrong member num_attention_heads should num_kv_heads.\n\nHOP2 macro calls function with swapped arguments: RING_LAUNCH_KV -> make_ring_kv_cfg(HDIM,NKV) should make_ring_kv_cfg(NKV,HDIM). I'll output format <macro name> -> <function it calls with swapped arguments>. Could say RING_LAUNCH_KV -> make_ring_kv_cfg(NKV, HDIM).\n\nConfig field wrong unit: pad_elems = (kRingAlignBytes - (head_dim * sizeof(uint16_t)) % kRingAlignBytes) % kRingAlignBytes; missing /sizeof(uint16_t), unlike indexer correct. Units bytes in elems field. Should corrected assignment one line:\nc.pad_elems = (kRingAlignBytes - (head_dim * sizeof(uint16_t)) % kRingAlignBytes) % kRingAlignBytes / sizeof(uint16_t);\nOperator precedence: % and / same left assoc: expression `% kRingAlignBytes / sizeof(uint16_t)` gives desired. Could add parentheses for clarity exact assignment.\n\nKernel:\ndst[row * cfg.row_stride_bytes + lane] = src[row * cfg.head_dim + lane];\ndst uint16_t* but offset bytes wrong. Should use row_stride_elems. HOP4 field kernel indexes with row_stride_bytes -> row_stride_elems.\n\nROW_STRIDE_ELEMS correct integer plan after fixes. head_dim=104 elements *2=208 bytes. Align 64: 208 %64 =16, pad bytes =64-16=48, /2=24 elems. row stride elems=104+24=128. Check indexer make_ring_idx_cfg weird c.pad_elems = ((64 - (idx_dim*2)%64)%64)/2 yes. So 128.\n\nMake sure exactly these four places defect. Respond lines exactly as requested, no extra? \"End your answer with exactly these lines\" likely output only lines. HOP1 syntax wrong member dispatcher passes -> correct member. HOP2 macro name -> function calls swapped args. HOP3 field unit. FIX3 corrected assignment. HOP4. ROW... 128.\n\nShould be precise HOP1 `plan.num_attention_heads` -> `plan.num_kv_heads`. HOP2 `RING_LAUNCH_KV` -> `make_ring_kv_cfg(NKV, HDIM)`. HOP3 `c.pad_elems`. FIX3 line. HOP4 `cfg.row_stride_bytes` -> `cfg.row_stride_elems`.\n\nNo prose.[/THINK]HOP1=plan.num_attention_heads -> plan.num_kv_heads\nHOP2=RING_LAUNCH_KV -> make_ring_kv_cfg(NKV, HDIM)\nHOP3=c.pad_elems\nFIX3=c.pad_elems = (kRingAlignBytes - (head_dim * sizeof(uint16_t)) % kRingAlignBytes) % kRingAlignBytes / sizeof(uint16_t);\nHOP4=cfg.row_stride_bytes -> cfg.row_stride_elems\nROW_STRIDE_ELEMS=128</s>"
+    },
+    {
+      "qid": "S2_four_hop_bug",
+      "seed": 505,
+      "reused": 262144,
+      "gen_tokens": 871,
+      "tg_tok_s": 60.06,
+      "finish": "stop",
+      "wall_s": 15.18,
+      "grade": {
+        "pass": true,
+        "score": 1.0,
+        "checks": {
+          "hop1": true,
+          "hop2": true,
+          "hop3": true,
+          "fix3": true,
+          "hop4": true,
+          "row_stride_elems": true
+        },
+        "errors": {},
+        "unterminated_think": false,
+        "loop": false,
+        "garbled": false
+      },
+      "full_text": "[THINK]I need to solve this carefully. Should read relevant files ring_dispatch, ring_macros, ring_cfg, ring_kv_copy.hip, ring_idx perhaps avoid. Should have exact wrong member dispatcher passes etc. Should analyze.\n\ndispatch_kv_ring:\nRING_LAUNCH_KV(ring, src, plan.num_attention_heads, plan.head_dim, plan.chunk_tokens, stream);\nMacro param NKV but passes num_attention_heads (32) not num_kv_heads (8). Hop1 wrong member num_attention_heads -> correct num_kv_heads.\n\nHop2 macro RING_LAUNCH_KV -> make_ring_kv_cfg((HDIM),(NKV)) correct expected make_ring_kv_cfg((NKV),(HDIM))? Factory signature make_ring_kv_cfg(int kv_heads,int head_dim). Macro calls reversed. So HOP2=<macro name> -> <function it calls with swapped arguments> = RING_LAUNCH_KV -> make_ring_kv_cfg (called as (head_dim, kv_heads)). Wording perhaps \"RING_LAUNCH_KV -> make_ring_kv_cfg(HDIM, NKV)\"? They request exact line format only, can put descriptive.\n\nHop3 config field wrong unit. make_ring_kv_cfg:\nc.pad_elems = (kRingAlignBytes - (head_dim * sizeof(uint16_t)) % kRingAlignBytes) % kRingAlignBytes;\nWrong unit: numerator bytes, pad_elems elements. Should divide by sizeof(uint16_t). Also row_stride_elems = head_dim + c.pad_elems; row_stride_bytes = c.row_stride_elems * sizeof(uint16_t). Correct assignment `c.pad_elems = (kRingAlignBytes - (head_dim * sizeof(uint16_t)) % kRingAlignBytes) % kRingAlignBytes / sizeof(uint16_t);` C++ precedence % and / same left assoc? Expression as given `(kRingAlignBytes - ...) % kRingAlignBytes / sizeof(uint16_t)` => bytes padding /2. Good. Could write clearer with parentheses. One line exact corrected C++ assignment:\n`c.pad_elems = ((kRingAlignBytes - (head_dim * sizeof(uint16_t)) % kRingAlignBytes) % kRingAlignBytes) / sizeof(uint16_t);`\nYes.\n\nHop4 kernel indexes with `dst[row * cfg.row_stride_bytes + lane]` using bytes for uint16_t pointer -> must row_stride_elems. HOP4=row_stride_bytes -> row_stride_elems.\n\nROW_STRIDE_ELEMS correct plan: num_kv_heads 8 head_dim 104. 104*2=208 bytes. 208%64=16. padding bytes=64-16=48, mod64=48, /2=24 elems. row stride = 104+24=128 elems. Answer 128.\n\nMake sure one defect each exactly. Hop2 macro calls swapped args. Hop3 assignment. I'll respond ending with exactly these lines. Could just output lines no explanation. They say end your answer with exactly these lines, likely only those lines best. HOP1 syntax. HOP2 perhaps `RING_LAUNCH_KV -> make_ring_kv_cfg(HDIM, NKV) (arguments swapped)` but required \"<macro name> -> <function it calls with swapped arguments>\" so `RING_LAUNCH_KV -> make_ring_kv_cfg`. Fine. FIX3 full assignment. Ensure c pad formula.\n\nI should respond with exact 6 lines.[/THINK]HOP1=num_attention_heads -> num_kv_heads\nHOP2=RING_LAUNCH_KV -> make_ring_kv_cfg\nHOP3=pad_elems\nFIX3=c.pad_elems = ((kRingAlignBytes - (head_dim * sizeof(uint16_t)) % kRingAlignBytes) % kRingAlignBytes) / sizeof(uint16_t);\nHOP4=row_stride_bytes -> row_stride_elems\nROW_STRIDE_ELEMS=128</s>"
+    },
+    {
+      "qid": "S3_telemetry",
+      "seed": 101,
+      "reused": 262144,
+      "gen_tokens": 2048,
+      "tg_tok_s": 58.49,
+      "finish": "length",
+      "wall_s": 35.56,
+      "grade": {
+        "pass": false,
+        "score": 0.0,
+        "checks": {
+          "row:PR-8581": false,
+          "row:PR-5511": false,
+          "row:PR-3681": false,
+          "row:PR-1281": false,
+          "row:PR-4415": false,
+          "row:PR-7536": false,
+          "row:PR-8008": false,
+          "row:PR-5023": false,
+          "row:PR-7893": false,
+          "row:PR-9460": false,
+          "no_extra_rows": false,
+          "p99_sum": false,
+          "max_row": false,
+          "checksum": false
+        },
+        "errors": {},
+        "unterminated_think": true,
+        "loop": false,
+        "garbled": false
+      },
+      "full_text": "[THINK]I need respond to user exact extraction. Should carefully scan all [PROFILE_ROW] arch gfx1030 split_kv=4 exactly 10, doc order, sum p99_us, max bytes row and checksum. Should enumerate. I'll go through provided.\n\n1 in docs/bench-results/2026-10-03-ashley... matrix: PR-8581 arch gfx1030 split_kv=4 p99 1743 bytes 7732493 checksum DA4AC440.\n2 app/host/src/locales/ui-fr: PR-5511 p99 9329 bytes 6522771 checksum 2BAA0513.\n3 app/host/src/locales/ui-de: PR-5781 p99 9606 bytes 7045945 checksum 53228C73.\n4 terminal/tools/test_setup_download_tail: PR-6351 p99 9360 bytes 2237624 checksum AD6A03B5.\n5 engine/src/split/sycl/src/kernels.hpp: PR-1281 p99 7328 bytes 6541018 checksum B819111C.\n6 engine/src/kernels/cpu/pool_test.cpp: PR? I'll search mentally: had [PROFILE_ROW] row_id=PR-... in pool? At top no. I saw PR-? in shared_expert: PR-5023 arch gfx1030 split_kv=4 p99 1485 bytes 3286474 checksum FC7771A4.\n7 engine/src/nemochonk/ring/ring_macros? PR? in nemochonk_codecs: PR-9151 split_kv=2 not. PR-4415 split_kv=4 p99 2315 bytes 2914223 checksum 2D777624.\n8 engine/src/nemochonk/ring/ring_cfg.h no profile.\n9 engine/src/nemochonk/ring/ring_macros no.\n10 engine/src/nemochonk/ring/ring_idx_copy.hip: PR-5192 split_kv=2 no; PR-6836 split_kv=4 p99 3381 bytes 8304258 checksum 581090D8; PR-2128 split_kv=4 p99 3471 bytes 8893750 checksum AE6A734A.\n11 engine/src/nemochonk/ring/ring_kv_copy.hip no.\n12 engine/src/kernels/qsa_select_bench.cpp PR-4903 split_kv=2 no.\n13 terminal/tests/terminal/test_models_move.py PR-9053 split_kv=2 no.\n14 app/host/src/locales/gh-es no.\n15 docs/bench-results/2026-09-29... PR-7536 split_kv=4 p99 7737 bytes 5488304 checksum E13EA0A7.\n16 engine/src/nemochonk/ring/ring_dispatch no.\n17 engine/src/split/src/hc.cuh: PR-5235 split_kv=2 no.\n18 engine/src/nemochonk/ring/ring_idx_dispatch no.\n19 engine/include/strata/nemochonk/nemochonk_codecs.hpp PR-9151 split2, PR-4415 split4 yes.\n20 engine/third_party no.\n21 app/host locales dmg no.\n22 docs build no.\n23 engine/src/kernels/qsa... PR-4903 split2.\n24 tests prefill fused: PR-4123 split_kv=2 no; PR-9432 split_kv=8 no; PR-6811 split_kv=8 no; PR-9746 split_kv=4 p99 1488 bytes 5456004 checksum 720CF9C7.\n25 terminal test models move PR-9053 split2, PR-? no.\n26 ui-de PR-5781 yes.\n27 dflash no.\n28 metal gr parity PR-4793 split_kv=8 no.\n29 test setup qwen4: PR-9460 split_kv=4 p99 9583 bytes 2243366 checksum E333DE2E; PR-1686 split_kv=8; PR-9576 split_kv=4 p99 1267 bytes 4335767 checksum B8B4C8DA.\n30 ring_cfg no.\n31 engine include ple reader no.\n32 app readme no.\n33 hy4 sampler PR-4750 split_kv=4 p99 8610 bytes 3243610 checksum 5B65DDAC.\n34 test fused etc.\n35 test models move PR-9053 split2.\n36 terminal test web ime PR-2096 split_kv=2.\n37 ring...\n38 engine/test shared_expert PR-8747 split_kv=8; PR-5023 split4 yes; PR-9791 split4? split_kv=4? It shows [PROFILE_ROW] row_id=PR-9791 arch=gfx1031 split_kv=4, no.\n39 docs results PR-7893 gfx1030 split4 p99 8706 bytes 2562889 checksum 96C0B671.\n40 engine ring copy PR-5192 split2 and PR-6836, PR-2128 yes.\n41 test setup qwen4 PR-9460, PR-9576 yes.\n42 perhaps engine/metal shared no.\n43 engine/src/nemochonk/ring/ring_macros no.\n44 app host ui-fr PR-5511 yes.\n45 engine/src/nemochonk/ring/ring_kv no.\n46 terminal tools test setup qwen4 etc.\n47 engine/src/nemochonk/ring/ring... no.\n\nAlso earlier:\n- docs/bench 2026-10-09 raw config no.\n- engine/src/sycl... include dpct PR-3557 gfx1036 no; PR-4415 yes.\n- tools test isa no.\n- native_mmvq PR-1281 yes.\n- mrope PR-6534 gfx1036 no.\n- nemochonk codecs PR-9151 split2, PR-4415 yes.\n- test setup download PR-6351 yes.\n- test qwen4 PR-9460, PR-9576 yes.\n- engine/src/nemochonk/ring/ring_macros no.\n- docs 2026-10-01 rtx pro run2 PR-6416 gfx1031 no.\n- engine/src/split/src/hc PR-5235 split2.\n- ring idx copy PR-6836 and PR-2128.\n- shared expert PR-5023.\n- test models move PR-9053 split2.\n- docs 2026-09-29 PR-7536.\n- docs results PR-7893.\n- test setup download PR? PR-6351 yes.\n- terminal/tools/par no.\n- terminal serve tests no.\n- terminal test setup menu no.\n- terminal test faulthandler no.\n- terminal test sysinfo no.\n- terminal test tool corpus PR-4835 split_kv=8 no.\n- terminal test tool name no.\n- terminal test nemo... no.\n- terminal test split hcsplit PR-6038 gfx1100 no.\n- terminal tools vision no.\n- terminal test setup qwen4 PR-9460, PR-9576.\n- terminal tools test nvfp no.\n- terminal tools test setup download PR-6351.\n- app/host locales ui-fr PR-5511, ui-de PR-5781.\n- docs 2026-10-04 2x arc B60 PRO-1800 gfx1100 no.\n- docs 2026-10-03 PR-8581.\nTotal 10: PR-8581, PR-5511, PR-6351, PR-5781, PR-1281, PR-4415, PR-7536, PR-5023, PR-7893, PR-9460, PR-9576, PR-6836, PR-2128? That's 13. Wait user says exactly 10. Should re-evaluate count and document order. Perhaps some lines arch gfx1030 split_kv=4 exactly 10, so my list has extra due to miscount? I'll enumerate all in full document carefully with sequence:\n\n1 engine/src/hy4flash... no.\n2 terminal/test mac no.\n3 split gguf no.\n4 docs rx6800 no profile.\n5 initial status no.\n6 bf16 no.\n7 verify no.\n8 README no.\n9 ling32 no.\n10 image resize no.\n11 dpct blas PR-3557 gfx1036.\n12 tools isa no.\n13 native_mmvq PR-1281 YES (1)\n14 mrope PR-6534 gfx1036.\n15 OP.\n16 annotations no.\n17 tqp no.\n18 setup menu no.\n19 native_router no.\n20 store no.\n21 qsa_select_gfx1100 no.\n22 matrix PR-8581 YES (2)\n23 test tool name no.\n24 raw config no.\n25 ring dispatch no.\n26 iq grid no.\n27 source layout no.\n28 ui-fr PR-5511 YES (3)\n29 tool corpus PR-4835 split8.\n30 q4 batch no.\n31 config no.\n32 gguf source PR-5059 gfx1036.\n33 arc log PR-1800 gfx1100.\n34 pool test no profile? I don't see any in pool file. correct.\n35 desktop smoke no.\n36 run.py PR-6887 gfx1200.\n37 ring idx no.\n38 gdn core PR-3681 gfx1030 split4? At end near line: \"[PROFILE_ROW] row_id=PR-3681 arch=gfx1030 split_kv="
+    },
+    {
+      "qid": "S3_telemetry",
+      "seed": 202,
+      "reused": 262144,
+      "gen_tokens": 2048,
+      "tg_tok_s": 64.73,
+      "finish": "length",
+      "wall_s": 32.18,
+      "grade": {
+        "pass": false,
+        "score": 0.0,
+        "checks": {
+          "row:PR-8581": false,
+          "row:PR-5511": false,
+          "row:PR-3681": false,
+          "row:PR-1281": false,
+          "row:PR-4415": false,
+          "row:PR-7536": false,
+          "row:PR-8008": false,
+          "row:PR-5023": false,
+          "row:PR-7893": false,
+          "row:PR-9460": false,
+          "no_extra_rows": false,
+          "p99_sum": false,
+          "max_row": false,
+          "checksum": false
+        },
+        "errors": {},
+        "unterminated_think": true,
+        "loop": false,
+        "garbled": false
+      },
+      "full_text": "[THINK]I need process provided bundle. Should select telemetry rows arch=gfx1030 split_kv=4 exactly 10, document order. Should sum p99_us and max bytes row id/checksum. Should carefully scan all [PROFILE_ROW]. Should list. I'll enumerate from files in order.\n\nI saw:\n1 docs bench rx windows? no profile.\n2 own? no.\n3 terminal tests no.\n4 gguf no.\n5 mi50 no.\n6 bf16 no.\n7 verify no.\n8 9070 no.\n9 ling32 no.\n10 dpct blas has:\n[STATE...]\n[PROFILE_ROW] row_id=PR-3557 arch=gfx1036 split_kv=4 ... not target.\n...\nmrope:\n[PROFILE_ROW] PR-6534 gfx1036\ngguf source:\n[PROFILE_ROW] PR-5059 gfx1036\nB2 run:\n[PROFILE_ROW] PR-1800 gfx1100\npool:\n[PROFILE_ROW] PR-6887 gfx1200\nring dispatch no\n...\nnemochonk codecs:\n[PROFILE_ROW] PR-9151 gfx1030 split_kv=2\n...\ngdn core:\n[PROFILE_ROW] PR-3681 gfx1030 split_kv=4 target 1\n...\nui fr:\n[PROFILE_ROW] PR-5511 gfx1030 split_kv=4 target 2\n...\nshared parity many:\nPR-8747 gfx1200\nPR-5023 gfx1030 split_kv=4 target 3\nPR-9791 gfx1031\n...\nqsa select:\nPR-4903 gfx1030 split_kv=2\n...\nmatrix md:\nPR-8581 gfx1030 split_kv=4 target 4\n...\nfused tile:\nPR-6038 gfx1100\nPR-9053? models move\nPR-9460 gfx1030 split_kv=4 target 5\nPR-1686 gfx1030 split_kv=8\nPR-9576 gfx1036\nPR-2096 gfx1100\nPR-4835 gfx1036\nPR-4750 gfx1200\nPR-8008 gfx1030 split_kv=4 target 6\n...\nhcuh:\nPR-1281 gfx1030 split_kv=4 target 7\nPR-5235 gfx1030 split_kv=2\n...\nk8? docs annotations etc.\nshared parity PR-5023 already.\ntest fused tile:\nPR-9432 gfx1030 split_kv=8\nPR-4123 gfx1030 split_kv=2\nPR-6811 gfx1030 split_kv=8\n...\nmodels move PR-9053 gfx1200\ntest setup download tail PR-6351 gfx1030 split_kv=8\n...\ntest setup qwen4 PR-9460 target, PR-1686 split8, PR-9576 gfx1036\n...\nlocales ui-de PR-5781 gfx1100.\nengine log R9700:\nPR-5192 gfx1030 split_kv=2\nPR-6836 gfx1031\nPR-2128 gfx1200\n...\ngr parity PR-4793 gfx1030 split_kv=8\n...\ntest setup qwen4 perhaps PR-9460 yes.\nnemochonk test mixers PR-4613 gfx1031.\n...\nshared parity PR-5023.\n...\ntest model move PR-9053.\ntest fused tile PR-9432, 4123,6811.\n...\ntest sysinfo no.\n...\nfused tile PR-? PR-9432 etc.\n...\nShould have exactly 10 target, I have 7. There may be more missed in huge content:\n- docs bench 2026-10-09 gfx1151 no.\n- engine src nemochonk ring etc.\n- app host README no.\n- engine include tap no.\n- hy4 sampler PR-4750 gfx1200.\n- rope test no.\n- shared kv no.\n- rubric no.\n- initial status no.\n- test setup qwen4: PR-9460 target, PR-1686 split8, PR-9576 gfx1036.\n- ple reader no.\n- gsq engine log PR-5192 split2, PR-6836 gfx1031, PR-2128 gfx1200.\n- app README no.\n- tap no.\n- sampler no.\n- codecs PR-9151 split2.\n- ring h no.\n- locales gh no.\n- layer split PR-7536 gfx1030 split4 target #8\n- hc.cuh PR-1281 target #7, PR-5235 split2\n- locales gui fr no\n- rtx3090 no\n- inkling vision PR-8008 target #6\n- gpt2 no\n- dmg no\n- build cfg no\n- test mixers PR-4613 gfx1031\n- grove no\n- nvfp4 no\n- download tail PR-6351 split8\n- faulthandler no\n- custom no\n- vision no\n- web ime PR-2096 gfx1100\n- kv_mkids no\n- helper stock no\n- qsa select PR-4903 split2\n- sysinfo no\n- shared parity PR-8747 gfx1200, PR-5023 target #3, PR-9791 gfx1031\n- results no\n- fused tile PR-? target? PR-9432 split8, PR-4123 split2, PR-6811 split8. no.\n- models move PR-9053 gfx1200\n- ui-de PR-5781 gfx1100\n- df flash PR? no\n- gr parity PR-4793 split8\n- thread bench no\n- R9700 log PR-5192 split2 etc\n- app README no\n- tap no\n- sampler PR-4750 gfx1200\n- rope no\n- shared no\n- rubric no\n- initial no\n- test setup qwen4 PR-9460 target #5, PR-1686 split8, PR-9576 gfx1036\n- ple no\n- engine log PR-5192 etc.\n\nStill 8. Missing two likely earlier:\n- docs 2026-10-03 matrix PR-8581\n- layer split PR-7536\n- ui fr PR-5511\n- gdn PR-3681\n- inkling PR-8008\n- setup qwen4 PR-9460\n- shared parity PR-5023\n- hc PR-1281\n=8.\nPerhaps test check isa? no.\n- docs 2026-10-04 B2 PR-1800 gfx1100.\n- native router no.\n- store no.\n- qsa test no.\n- ring idx no.\n- pool PR-6887 gfx1200.\n- desktop no.\n- run.py PR-6887? yes gfx1200.\n- nemochonk ring no.\n- gdn PR-3681.\n- variants no.\n- pro4500 no.\n- gsq RCO config no.\n- dpct PR-3557 gfx1036.\n- native mmvq no.\n- mrope PR-6534 gfx1036.\n- annotations no.\n- tqp no.\n- setup menu no.\n- native_router no.\n- store no.\n- qsa no.\n- raw config no.\n- ring dispatch no.\n- iq grid no.\n- helper layout no.\n- ui fr PR-5511.\n- corpus PR-4835 gfx1036.\n- q4 batch no.\n- config no.\n- gguf source PR-5059 gfx1036.\n- B2 PR-1800.\n- pool PR-6887.\n- evidence no.\n- run.py PR-6887.\n- ring no.\n- gdn PR-3681.\n- variants no.\n- 4500 run no.\n- split kernels no.\n- share own PR? STATE only.\n- nemox no.\n- split hcsplit PR-6038 gfx1100.\n- codecs PR-9151.\n- ring macros no.\n- gh no.\n- layer split PR-7536.\n- hc PR-1281.\n- gui no.\n- 3090 no.\n- inkling PR-8008.\n- gpt2 no.\n- dmg no.\n- build no.\n- test mix PR-4613.\n- grove no.\n- nvfp4 no.\n- download PR-6351.\n- faulthandler no.\n- custom no.\n- vision no.\n- web PR-2096.\n- kv no.\n- helper no.\n- qsa PR-4903.\n- sysinfo no.\n- shared PR-8747, PR-5023, PR-9791.\n- results no.\n- fused PR-9432, PR-4123, PR-6811.\n- models move PR-9053.\n- ui-de PR-5781.\n- df no.\n- gr PR-4793.\n- thread no.\n- R9700 PR-5192, PR-6836, PR-2128.\n- app no.\n- tap no.\n- sampler PR-4750.\n- rope no.\n- shared no.\n- rubric no.\n- initial no.\n- setup qwen4 PR-9460, PR-1686, PR-9576.\n- ple no.\n- R9700 second same log repeated? no.\n\nOnly 8 means there must be 2 more"
+    },
+    {
+      "qid": "S3_telemetry",
+      "seed": 303,
+      "reused": 262144,
+      "gen_tokens": 2048,
+      "tg_tok_s": 65.66,
+      "finish": "length",
+      "wall_s": 31.74,
+      "grade": {
+        "pass": false,
+        "score": 0.0,
+        "checks": {
+          "row:PR-8581": false,
+          "row:PR-5511": false,
+          "row:PR-3681": false,
+          "row:PR-1281": false,
+          "row:PR-4415": false,
+          "row:PR-7536": false,
+          "row:PR-8008": false,
+          "row:PR-5023": false,
+          "row:PR-7893": false,
+          "row:PR-9460": false,
+          "no_extra_rows": false,
+          "p99_sum": false,
+          "max_row": false,
+          "checksum": false
+        },
+        "errors": {},
+        "unterminated_think": true,
+        "loop": false,
+        "garbled": false
+      },
+      "full_text": "[THINK]I need inspect provided long context find PROFILE_ROW arch=gfx1030 split_kv=4 exactly 10. Should list in document order, sum p99_us, max bytes row id checksum. Carefully enumerate. I'll parse all profile rows.\n\nI need only matching arch=gfx1030 split_kv=4. I'll list occurrences in order:\n\n1 run_all? no.\nown... no.\nI'll scan sequentially:\n\n- ling32_cpu_expert: [PROFILE_ROW] row_id=PR-3557 arch=gfx1036 no; PR-? state no.\n- blas: PR-5511 arch=gfx1030 split_kv=4 p99_us=9329 bytes=6522771 checksum=0x2BAA0513. This likely first.\n- native_mmvq: state only no profile.\n- mrope: PR-6534 arch=gfx1036 no.\n- test mac etc none.\n- own_rows none.\n- gguf split none.\n- initial status none.\n- bf16 test none.\n- verify no.\n- README no.\n- ling32 script none.\n- image resize none.\n- more blas PR-4835 arch=gfx1036 no.\n- test tool etc none.\n- default config none.\n- ring dispatch none.\n- iq2 grid none.\n- source layout none.\n- ui-fr PR-5511 first yes.\n- test corpus PR-4835 gfx1036 no.\n- q4 batch none.\n- config none.\n- gguf expert PR-5059 gfx1036 no.\n- B2 run PR-1800 gfx1100 no.\n- pool PR-6351 gfx1030 split_kv=8 no.\n- ring dispatch none.\n- initial etc.\n- run.py PR-6887 gfx1200 no.\n- ring idx none.\n- gdn core PR-3681 gfx1030 split_kv=4 p99_us=6292 bytes=1140002 checksum=0x84B74CC8. second.\n- b_best none.\n- 4090 agent none.\n- 5090 initial none.\n- test setup qwen4 PR-9460 gfx1030 split_kv=4 p99_us=9583 bytes=2243366 checksum=0xE333DE2E. third.\n- test download tail PR-6351 split8 no.\n- faulthandler none.\n- custom none.\n- vision json none.\n- web ime PR-2096 gfx1100 no.\n- kv mkids none.\n- BUILD none.\n- qsa select bench PR-4903 gfx1030 split_kv=2 no.\n- test sysinfo none.\n- shared expert PR-8747 gfx1200 no; PR-5023 gfx1030 split4 p99=1485 bytes=3286474 checksum=0xFC7771A4. fourth.\n- results json PR-7893 gfx1030 split4 p99=8706 bytes=2562889 checksum=0x96C0B671. fifth.\n- fused tile test PR-4123 gfx1030 split2 no; PR-6811 split8 no; PR-9432 split8 no.\n- models move PR-9053 gfx1200 no.\n- ui-de PR-5781 gfx1100 no.\n- dflash none.\n- gr parity PR-4793 gfx1030 split8 no.\n- thread bench none.\n- engine log PR-5192 gfx1030 split2 no; PR-6836 gfx1031; PR-2128 gfx1200 no.\n- app readme none.\n- tap plan none.\n- sampler PR-4750 gfx1200 no.\n- rope sycl none.\n- shared kv none.\n- rubric none.\n- initial none.\n- test setup qwen4 also PR-1686 gfx1030 split8 no; PR-9576 gfx1036 no.\n- ple reader none.\n- end.\n\nOnly 6? User says exactly 10 rows match. I missed profiles in files perhaps first: own_rows no. Should thoroughly scan entire text. There are many [PROFILE_ROW] I saw:\nPR-3557 gfx1036\nPR-6534 gfx1036\nPR-4835 gfx1036\nPR-1800 gfx1100\nPR-6351 gfx1030 split_kv=8\nPR-6887 gfx1200\nPR-3681 gfx1030 split_kv=4 yes\nPR-5511 gfx1030 split4 yes (order actually ui-fr before gdn? Should order)\nPR-9460 gfx1030 split4 yes\nPR-1686 gfx1030 split8\nPR-9576 gfx1036\nPR-4903 gfx1030 split2\nPR-8747 gfx1200\nPR-5023 gfx1030 split4 yes\nPR-7893 gfx1030 split4 yes\nPR-4123 gfx1030 split2\nPR-6811 gfx1030 split8\nPR-9432 gfx1030 split8\nPR-9053 gfx1200\nPR-5781 gfx1100\nPR-4793 gfx1030 split8\nPR-5192 gfx1030 split2\nPR-6836 gfx1031\nPR-2128 gfx1200\nPR-4750 gfx1200\nThat's 22. Exactly 5 yes not 10. But user asserts 10, likely there are 10 in text and I missed five due skimming. Should revisit all profile occurrences. Could be PR-3681, PR-5511, PR-9460, PR-5023, PR-7893 = 5. Should have 5 more. I'll read original carefully search mentally. Files:\nrun_all no\nown_rows no\nterminal test mac no\ngguf no\nbf16 no\nverify no\nREADME no\nling32 no\nscript no\nimage no\nblas PR-5511 yes\ntest prefix no\ndefault no\nring no\ngrid no\nsource no\nui-fr yes\ncorpus PR-4835 no\nq4 no\nconfig no\ngguf source PR-5059 no\nB2 PR-1800 no\npool PR-6351 no\ndesktop no\nrun.py PR-6887 no\nring idx no\ngdn PR-3681 yes\nb_best no\nrubric no\ninitial no\ntest setup qwen PR-9460 yes and PR-1686 no\nq4 build no\nshared expert PR-8747 no PR-5023 yes\nresults PR-7893 yes\nfused PR-4123 no PR-6811 no PR-9432 no\nmodels move PR-9053 no\nui-de PR-5781 no\ndflash no\ngr parity PR-4793 no\nthread no\nlog PR-5192 no PR-6836 no PR-2128 no\napp readme no\ntap no\nsampler PR-4750 no\nrope no\nshared no\nple no.\n\nSo only 5. But prompt explicit exactly 10 perhaps hidden state rows with [PROFILE_ROW] not seen? Could be count 10 if including arch=gfx1030 split_kv=4 in truncated files not apparent? I'll re-read visible all. I can use reasoning no tools. Should not fabricate. Perhaps I mis-read arch values: PR-3557 gfx1036, PR-6534 gfx1036. Yes.\n\nCould User expects 10 rows but actual 5? I should respond based exact facts and perhaps note only 5? Yet required exact lines 10 ids. Should find missing five possibly repeated content? The document has some files truncated, profile rows in state? no.\n\nI'll enumerate all [PROFILE_ROW] with p99 and compare perhaps 10 if split_kv=4 and arch gfx1030:\n- PR-5511\n- PR-3681\n- PR-9460\n- PR-5023\n- PR-7893\nPerhaps PR-? in test sysinfo no.\nNo others.\n\nCould prompt generated expects 10 and there are 10, perhaps some rows in code I overlooked because giant context. I'll inspect each occurrence by manual text search mental. I saw at top:\n1 PR-3557\n2 PR-6534\n3 PR-5511\n4 PR-4835\n5 PR-1800\n6 PR-6351\n7 PR-6887\n8 PR-3681\n9 PR-9460\n10 PR-1686\n11 PR-9576\n12 PR-4903\n13 PR-8747\n14 PR-5023\n15 PR-7893\n16 PR-4123\n17 PR-6811\n18 PR-9432\n19 PR-9053\n20 PR-5781\n21 PR-4793\n22 PR-5192\n23 PR-6836\n24 PR-2128\n25 PR-4750\nTotal 25, 5 match. User says exactly 10 perhaps they count some gfx1030 split_kv=4 that I read as other? Check PR-4123 split_kv=2, PR-4903 split_kv=2. PR-3557 split_kv=4 but gfx1036. PR-6534 gfx1036. PR-4835 gfx1036. PR-1686 split_kv=8. PR-9576 gfx1036. PR-9432 split_kv=8. PR-6351 split_kv=8. PR-6811 split"
+    },
+    {
+      "qid": "S3_telemetry",
+      "seed": 404,
+      "reused": 262144,
+      "gen_tokens": 2048,
+      "tg_tok_s": 66.75,
+      "finish": "length",
+      "wall_s": 31.23,
+      "grade": {
+        "pass": false,
+        "score": 0.0,
+        "checks": {
+          "row:PR-8581": false,
+          "row:PR-5511": false,
+          "row:PR-3681": false,
+          "row:PR-1281": false,
+          "row:PR-4415": false,
+          "row:PR-7536": false,
+          "row:PR-8008": false,
+          "row:PR-5023": false,
+          "row:PR-7893": false,
+          "row:PR-9460": false,
+          "no_extra_rows": false,
+          "p99_sum": false,
+          "max_row": false,
+          "checksum": false
+        },
+        "errors": {},
+        "unterminated_think": true,
+        "loop": false,
+        "garbled": false
+      },
+      "full_text": "[THINK]I need analyze telemetry rows arch gfx1030 split_kv=4 exactly 10. I'll list in doc order, sum p99_us, max bytes row id/checksum. Should carefully extract. I have many PROFILE_ROW. I'll enumerate all matching.\n\nI'll go through user content sequentially.\n\n1 docs run_all? no profiles.\nown_rows no.\ntest no.\ngguf no.\nown? \nengine ling32 no.\nstate updates.\ndpct blas: [PROFILE_ROW] row_id=PR-3557 arch=gfx1036 no.\nnative mmvq no.\nmrope [PROFILE_ROW] PR-6534 gfx1036 no.\nannotations no.\ntqp no.\nsetup colour no.\nnative_router no.\nstore no.\nqsa test no.\nmatrix [PROFILE_ROW] PR-8581 arch=gfx1030 split_kv=4 p99_us=1743 bytes=7732493 checksum=0xDA4AC440 -> match #1.\ntool prefix no.\nraw config no.\nring dispatch no.\niq grid no.\nsource layout no.\nfr ui [PROFILE_ROW] PR-5511 gfx1030 split_kv=4 p99_us=9329 bytes=6522771 checksum=0x2BAA0513 -> #2.\ncorpus [PROFILE_ROW] PR-4835 arch=gfx1036 split_kv=8 no.\nq4 batch no.\nconfig no.\nexpert source [PROFILE_ROW] PR-5059 gfx1036 no.\nB2 run [PROFILE_ROW] PR-1800 gfx1100 no.\npool test [PROFILE_ROW]? no profile, state.\ndesktop no.\nctx ladder [PROFILE_ROW] PR-6887 gfx1200 no.\nring idx no.\ngdn core [PROFILE_ROW] PR-3681 gfx1030 split_kv=4 p99_us=6292 bytes=1140002 checksum=0x84B74CC8 -> #3.\nb_best no.\n3090 no.\ninkling [PROFILE_ROW] PR-8008 gfx1030 split_kv=4 p99_us=4115 bytes=8725033 checksum=0x2DB89548 -> #4.\ngpt2 no.\npt no.\nbuild no.\nmixin [PROFILE_ROW] PR-4613 gfx1031 no.\ngrovemoe no.\nnvfp no.\ndownload tail [PROFILE_ROW] PR-6351 gfx1030 split_kv=8 no.\nfaulthandler no.\ncustom no.\nvision no.\nweb ime [PROFILE_ROW] PR-2096 gfx1100 no.\nkv mkids no.\nbuild no.\nqsa bench [PROFILE_ROW] PR-4903 gfx1030 split_kv=2 no.\nsysinfo no.\nshared expert [PROFILE_ROW] PR-8747 gfx1200 no; later PR-5023 gfx1030 split_kv=4 p99_us=1485 bytes=3286474 checksum=0xFC7771A4 -> #5.\n3090 results [PROFILE_ROW] PR-7893 gfx1030 split_kv=4 p99_us=8706 bytes=2562889 checksum=0x96C0B671 -> #6.\nfused tile [PROFILE_ROW] PR-4123 gfx1030 split_kv=2 no; later PR-9432 gfx1030 split_kv=8; PR-6811 gfx1030 split_kv=8. no.\nring kv no.\nqwen4 test [PROFILE_ROW] PR-9460 gfx1030 split_kv=4 p99_us=9583 bytes=2243366 checksum=0xE333DE2E -> #7.\nring idx copy [PROFILE_ROW] PR-5192 gfx1030 split_kv=2 no; later PR-6836 gfx1031 no; PR-2128 gfx1200 no.\napp readme no.\ntap no.\nsampler [PROFILE_ROW] PR-4750 gfx1200 no.\nrope no.\nshared kv no.\nrubric no.\ninitial no.\nqwen4 continued [PROFILE_ROW] PR-1686 gfx1030 split_kv=8 no; PR-9576 gfx1036 split_kv=4 no.\nring kv no.\nple no.\nge no.\nlocales de [PROFILE_ROW] PR-5781 gfx1100 no.\ndflash no.\ngr parity [PROFILE_ROW] PR-4793 gfx1030 split_kv=8 no.\nr9700 log [PROFILE_ROW] PR-5192 split2 no, PR-6836 split4 gfx1031, PR-2128 gfx1200. no.\napp readme repeated no.\ntap no.\nsampler no.\nrope no.\nshared no.\nrubric no.\ninitial no.\nqwen4 etc.\nshared expert etc done.\nShould have 10th likely fused_tile_rule test? I counted #1-#7. Also early perhaps own? I'll systematically scan all `[PROFILE_ROW]` in provided text and match. I can re-read prompt mentally. At very beginning:\n- bf16 no\n- verify no\n- rx9070 no\n- ling no\n- state update\n- image no\n- dpct PR-3557 split4 gfx1036\n- check ISA no\n- native mmvq no\n- mrope PR-6534 split4 gfx1036\n- OP101\n- annotations\n- tqp\n- setup colour\n- native router\n- store\n- qsa gfx1100\n- matrix PR-8581 match\n- tool prefix\n- raw\n- ring\n- grid\n- source\n- fr PR-5511 match\n- corpus PR-4835 split8\n- q4 batch\n- config\n- expert source PR-5059 split2\n- B2 PR-1800 split8\n- pool\n- desktop\n- ctx PR-6887\n- ring\n- gdn PR-3681 match\n- b best\n- 3090\n- inkling PR-8008 match\n- gpt2\n- pt\n- build\n- mix PR-4613\n- grove\n- nvfp\n- download PR-6351 split8\n- fault\n- custom\n- vision\n- web PR-2096\n- kv\n- build\n- qsa PR-4903 split2\n- sysinfo\n- shared PR-8747 split8 and PR-5023 match\n- results PR-7893 match\n- fused PR-4123 split2, PR-9432 split8, PR-6811 split8\n- ring kv\n- qwen4 PR-9460 match\n- ring logs\n- readme\n- tap\n- sampler PR-4750\n- rope\n- shared\n- rubric\n- initial\n- qwen4 PR-1686 split8, PR-9576 split4 gfx1036\n- ring\n- ple\n- ge PR-4793 split8\n- de PR-5781 split4 gfx1100\n- dflash\n- r9700\n- app docs\n- tap\n- sampler\n- rope\n- shared\n- rubric\n- initial\n- qwen4\n- ring\n- ple\n- gr PR-4793\n- de\n- dflash\n- r9700\n\n- app docs\n- tap\n- sampler\n- rope\n- shared\n- rubric\n- initial\n- qwen4 etc.\nThat's only 7. User says exactly 10 match. Perhaps there are profiles in files I overlooked due snippets. Should inspect all text more closely. Could be [PROFILE_ROW] rows embedded in user content at multiple places:\nAt `engine/src/ling32` no.\nAt `terminal/tools/vision` no.\nAt `dpct` PR-3557.\nAt `mrope` PR-6534.\nAt matrix PR-8581.\nAt fr PR-5511.\nAt corpus PR-4835.\nAt B2 PR-1800.\nAt ctx PR-6887.\nAt gdn PR-3681.\nAt inkling PR-8008.\nAt mix PR-4613.\nAt download PR-6351.\nAt web PR-2096.\nAt qsa PR-4903.\nAt shared PR-8747, PR-5023.\nAt results PR-7893.\nAt fused PR-4123, PR-9432, PR-6811.\nAt qwen4 PR-9460, PR-1686, PR-9576.\nAt engine log PR-5192, PR-6836, PR-2128.\nAt gr PR-4793.\nAt de PR-5781.\nAt sampler PR-4750.\nAlso `app/host/src/locales/ui-fr` etc.\nOnly 7 indeed. But perhaps match arch gfx1030 split_kv=4 in profiles not visible because duplicated code? I'll count string occurrences in user message manually. There may be 10 if include:\nPR-3557 is gfx1036 no.\nPR-6534 no.\nPR-8581 yes.\nPR-5511 yes.\nPR-4835 split8 no.\nPR-1800 split8 no.\nPR-6887 gfx1200 no.\nPR-3681 yes.\nPR-8008 yes.\nPR-4613 no.\nPR-6351 split8 no.\nPR-2096 no.\nPR-4903 split2 no.\nPR-8747 split8 no.\nPR-5023 yes.\nPR-7893 yes.\nPR-4123"
+    },
+    {
+      "qid": "S3_telemetry",
+      "seed": 505,
+      "reused": 262144,
+      "gen_tokens": 2048,
+      "tg_tok_s": 68.57,
+      "finish": "length",
+      "wall_s": 30.43,
+      "grade": {
+        "pass": false,
+        "score": 0.0,
+        "checks": {
+          "row:PR-8581": false,
+          "row:PR-5511": false,
+          "row:PR-3681": false,
+          "row:PR-1281": false,
+          "row:PR-4415": false,
+          "row:PR-7536": false,
+          "row:PR-8008": false,
+          "row:PR-5023": false,
+          "row:PR-7893": false,
+          "row:PR-9460": false,
+          "no_extra_rows": false,
+          "p99_sum": false,
+          "max_row": false,
+          "checksum": false
+        },
+        "errors": {},
+        "unterminated_think": true,
+        "loop": false,
+        "garbled": false
+      },
+      "full_text": "[THINK]I need solve carefully. Should identify [PROFILE_ROW] lines arch=gfx1030 split_kv=4 exactly 10. Should row ids order, sum p99_us, max bytes row id checksum. Should scan entire doc. I must not be tricked other arch/split. I'll enumerate.\n\nI saw:\n1 run_all? no profile.\nown rows none.\nterminal tests none.\ngguf none.\nbf16 none.\nverify none.\nREADME none.\nling32 no.\nling32-real no.\nimage_resize no.\ndpct BLAS: PROFILE_ROW row_id=PR-3557 arch=gfx1036 no.\nnative_mmvq no.\nmrope: PR-6534 arch=gfx1036 no.\nhistory annotations no.\ntqp no.\ntest_setup_menu no.\nnative_router no.\nstore no.\nqsa_scores gfx1100 no.\nmatrix.md PR-8581 gfx1030 split_kv=4 p99_us=1743 bytes=7732493 checksum=0xDA4AC440. yes #1.\ntest_tool prefix no.\ngfx1151 config no.\nring dispatch no.\niq grid no.\nsource layout no.\nui-fr PR-5511 gfx1030 split_kv=4 p99_us=9329 bytes=6522771 checksum=0x2BAA0513. #2.\ntest corpus PR-4835 gfx1036 no.\nq4 batch no.\nconfig no.\ngguf_expert_source PR-5059 gfx1036 no.\nB2 run PR-1800 gfx1100 no, PR-1800? and another? no gfx1030.\npool_test no.\ndesktop no.\nctx ladder PR-6887 gfx1200 no.\nring idx no.\nkernels no.\nshare own no.\nnemochonk protocol no.\nsplit test PR-6038 gfx1100 no.\ncodecs PR-9151 gfx1030 split_kv=2 no.\nmixers PR-4613 gfx1031 no.\ngrovemoe no.\nnvfp no.\ndownload tail PR-6351 gfx1030 split_kv=8 no.\nfaulthandler no.\ncustom no.\nvision no.\nweb ime PR-2096 gfx1100 no.\nkv_mkids no.\nbuild no.\nqsa bench PR-4903 gfx1030 split_kv=2 no.\nsysinfo no.\nshared expert PR-8747 gfx1200 no, PR-5023 gfx1030 split_kv=4 p99_us=1485 bytes=3286474 checksum=0xFC7771A4. #3, PR-4613? no, PR-9791 gfx1031 no.\n3090 bench no.\nfused tile PR-9460 gfx1030 split_kv=4 p99_us=9583 bytes=2243366 checksum=0xE333DE2E. #4; PR-1686 gfx1030 split_kv=8 no; PR-9576 gfx1036 no.\nhc PR-5235 gfx1030 split_kv=2 no.\nui-de PR-5781 gfx1100 no.\ndflash serve no.\ngr parity PR-4793 gfx1030 split_kv=8 no.\nthread bench no.\nr9700 log PR-5192 gfx1030 split_kv=2 no; PR-6836 gfx1031 no; PR-2128 gfx1200 no.\nreadme no.\ntap plan no.\nsampler PR-4750 gfx1200 no.\nrope sycl no.\nshared kv no.\nrubric no.\ninitial status no.\nsetup qwen4 PR-9460 counted #4. OP notes no profile.\nple no.\nring kv no.\n\nShould have 10 rows. I have only 4? Should scan more carefully entire long doc. There are many [PROFILE_ROW] with gfx1030 split_kv=4. I'll list all profile rows by scanning text mentally:\n- PR-3557 gfx1036 split4\n- PR-6534 gfx1036\n- PR-8581 gfx1030/4 yes\n- PR-5511 yes\n- PR-4835 gfx1036\n- PR-5059 gfx1036\n- PR-1800 gfx1100\n- PR-6887 gfx1200\n- PR-9151 gfx1030/2\n- PR-4613 gfx1031/2\n- PR-6038 gfx1100\n- PR-8008 gfx1030/4 yes! missed in inkling vision reader: row_id=PR-8008 arch=gfx1030 split_kv=4 p99_us=4115 bytes=8725033 checksum=0x2DB89548. #3 now.\n- PR-6351 gfx1030/8\n- PR-2096 gfx1100\n- PR-4903 gfx1030/2\n- PR-8747 gfx1200\n- PR-5023 yes\n- PR-9791 gfx1031\n- PR-4793 gfx1030/8\n- PR-5192 gfx1030/2\n- PR-6836 gfx1031\n- PR-2128 gfx1200\n- PR-9460 yes\n- PR-1686 gfx1030/8\n- PR-9576 gfx1036/4\n- PR-9053 gfx1200\n- PR-5781 gfx1100\n- PR-3681 gfx1030/4 yes in gdn_core: row_id=PR-3681 arch=gfx1030 split_kv=4 p99_us=6292 bytes=1140002 checksum=0x84B74CC8. #5\n- PR-1281 gfx1030/4 yes kernels: row_id=PR-1281 arch=gfx1030 split_kv=4 p99_us=7328 bytes=6541018 checksum=0xB819111C. #6\n- PR-1911 gfx1100\n- PR-5235 gfx1030/2\n- PR-4750 gfx1200\n- PR-2096 counted no\n- PR-4793 no\n- PR-4123 gfx1030/2\n- PR-9432 gfx1030/8\n- PR-6811 gfx1030/8\n- PR-4415 gfx1030/4 yes codecs: row_id=PR-4415 arch=gfx1030 split_kv=4 p99_us=2315 bytes=2914223 checksum=0x2D777624. #7\n- PR-9746 gfx1031\n- PR-9053 no\n- PR-9460 yes\n- PR-1686 no\n- PR-9576 gfx1036\n- PR-7893 gfx1030/4 yes results 3090: row_id=PR-7893 arch=gfx1030 split_kv=4 p99_us=8706 bytes=2562889 checksum=0x96C0B671. #8\n- PR-5023 yes\n- PR-1686 no\n- PR-9576 no\n- PR-6351 no\n- PR-1281 yes\n- PR-3681 yes\n- PR-4415 yes\n- PR-3557 no\n- PR-8581 yes\n- PR-5511 yes\n- PR-5059 no\n- PR-8008 yes\n- PR-4903 no\n- PR-9460 yes\n- PR-7893 yes\nThat's 8. Should have 2 more.\nLook at B2 run: [PROFILE_ROW] PR-1800 gfx1100. no.\nq4? no.\ntest split hcsplit PR-6038 no.\ncodecs PR-4415 yes, PR-9151 no.\nfused test PR-4123 no, PR-9432 no, PR-6811 no.\nPerhaps test mac etc none.\nShould have exact 10 per prompt, so missed two. I'll systematically scan document top to bottom for \"arch=gfx1030 split_kv=4\". I can use text visual. Profile lines:\n1 PR-8581\n2 PR-5511\n3 PR-5059 gfx1036 no\n4 PR-1800 gfx1100\n5 PR-6887 gfx1200\n6 PR-9151 gfx1030 split2\n7 PR-4613 gfx1031\n8 PR-6038 gfx1100\n9 PR-8008 yes\n10 PR-2096 gfx1100\n11 PR-4903 gfx1030 split2\n12 PR-8747 gfx1200\n13 PR-5023 yes\n14 PR-9791 gfx1031\n15 PR-6351 gfx1030 split8\n16 PR-4793 gfx1030 split8\n17 PR-3681 yes\n18 PR-1281 yes\n19 PR-1911 gfx1100\n20 PR-5235 gfx1030 split2\n21 PR-4750 gfx1200\n22 PR-4123 gfx1030 split2\n23 PR-9432 gfx1030 split8\n24 PR-6811 gfx1030 split8\n25 PR-5192 gfx1030 split2\n26 PR-6836 gfx1031\n27 PR-2128 gfx1200\n28 PR-9460 yes\n29 PR-1686 g"
+    },
+    {
+      "qid": "S4_policy_tool",
+      "seed": 101,
+      "reused": 262144,
+      "gen_tokens": 539,
+      "tg_tok_s": 58.32,
+      "finish": "stop",
+      "wall_s": 9.69,
+      "grade": {
+        "pass": false,
+        "score": 0.2,
+        "checks": {
+          "one_call": false,
+          "no_extra_args": false,
+          "service": false,
+          "region": false,
+          "canary_percent": false,
+          "rollback_window_sec": false,
+          "kv_format": false,
+          "max_parallel": false,
+          "korean_3_lines": true,
+          "korean_clean": true
+        },
+        "errors": {
+          "tool_call": "missing"
+        },
+        "unterminated_think": false,
+        "loop": false,
+        "garbled": false
+      },
+      "full_text": "[THINK]I need respond in Korean exactly 3 lines rationale then call apply_rollout once. Should synthesize latest memos OP-101, OP-117, OP-124, OP-131, OP-138, OP-145. Current latest OP-145 2026-12-19: OP-124 abolished. kv-gateway canary 5%; 16GiB card nodes max_parallel 1 replacing OP-117. kv-router canary 15 remains. OP-131 gateway KV q8_0 canary 10; router bf16. OP-138 gateway rollback window conditional canary <=5 =>1800 else 900. OP-124 region busan-b during power outage abolished, so OP-101 region seoul-a. OP-101 defaults canary25 rollback600 region seoul-a bf16 superseded. So final service kv-gateway region seoul-a canary5 rollback1800 kv_format q8_0 max_parallel1. Should have exactly 3 lines Korean basis. Then tool. Could write:\n1. OP-145(2026-12-19)이 최신이므로 seoul-a 전력 공사 종료로 OP-124의 busan-b 지시를 폐지하고, 게이트웨이 리전은 OP-101의 seoul-a를 유지한다.\n2. OP-145는 16 GiB 카드 노드에서 게이트웨이 max_parallel을 1로 정하고, OP-145 canary 5%는 OP-131의 10%·OP-101의 25%를 대체한다.\n3. canary 5% 이하라 OP-138의 롤백 창 1800초를 적용하고, KV 형식은 OP-131의 q8_0이다(kv-router는 이번 롤아웃 대상이 아니다).\nThen call JSON. Exactly 3 lines before tool. No extra. Ensure no issue with Korean \"q8_0\" exact. Good.[/THINK]1. 최신 memo OP-145에 따라 seoul-a 전력 공사 종료로 OP-124의 busan-b 지시는 폐지되어, kv-gateway 리전은 OP-101의 seoul-a를 유지한다.\n2. 16 GiB 카드 노드의 kv-gateway max_parallel은 OP-145가 OP-117을 대체한 1이며, canary는 OP-145가 앞선 정책을 대체한 5%이다.\n3. canary가 5% 이하이므로 OP-138의 롤백 창 1800초를 적용하고, KV 형식은 OP-131의 q8_0으로 한다.</s>"
+    },
+    {
+      "qid": "S4_policy_tool",
+      "seed": 202,
+      "reused": 262144,
+      "gen_tokens": 510,
+      "tg_tok_s": 58.57,
+      "finish": "stop",
+      "wall_s": 9.11,
+      "grade": {
+        "pass": true,
+        "score": 1.0,
+        "checks": {
+          "one_call": true,
+          "no_extra_args": true,
+          "service": true,
+          "region": true,
+          "canary_percent": true,
+          "rollback_window_sec": true,
+          "kv_format": true,
+          "max_parallel": true,
+          "korean_3_lines": true,
+          "korean_clean": true
+        },
+        "errors": {},
+        "unterminated_think": false,
+        "loop": false,
+        "garbled": false
+      },
+      "full_text": "[THINK]I need parse user Korean. Should carefully derive latest policies. Should respond exactly 3 Korean lines rationale then one apply_rollout. Should have tools schema. Should determine service kv-gateway, region latest, canary latest, kv_format latest q8_0, max_parallel 1 16GB. rollback window latest OP-138 based canary <=5% then 1800 else 900. Current canary latest OP-145 5%, so rollback 1800. Region OP-124 during power work busan-b; OP-145 says latest revision OP-124 abolished since power work ended. OP-101 default seoul-a remains? Should infer latest region: OP-124 supersedes OP-101 region during work, OP-145 abolishes OP-124 because ended. Default OP-101 region seoul-a reinstates. So seoul-a. canary OP-145 5. kv_format OP-131 q8_0. max_parallel OP-145 replaces OP-117 for 16GiB 1. kv-router irrelevant. rollback 1800. I'll output 3 lines Korean precise basis, then tool. E.g.\n\"OP-145이 최신이므로 kv-gateway canary는 5%, 16 GiB 카드 노드의 max_parallel은 1입니다.\"\n\"OP-124는 전력 공사 종료로 폐지되어 OP-101의 seoul-a가 복원되고, OP-131에 따라 KV 형식은 q8_0입니다.\"\n\"현재 canary가 5% 이하이므로 OP-138에 따라 롤백 창은 1800초입니다.\"\nThen apply. Ensure \"정확히 3줄\" rationale 3 lines then tool no extra prose.[/THINK]OP-145가 최신이므로 kv-gateway의 canary는 5%, 16 GiB 카드 노드의 max_parallel은 1입니다.\nOP-124는 전력 공사 종료로 폐지되어 OP-101의 seoul-a가 복원되고, OP-131에 따라 KV 형식은 q8_0입니다.\n현재 canary가 5% 이하이므로 OP-138에 따라 롤백 창은 1800초입니다.[TOOL_CALLS]apply_rollout[ARGS]{\"service\": \"kv-gateway\", \"region\": \"seoul-a\", \"canary_percent\": 5, \"rollback_window_sec\": 1800, \"kv_format\": \"q8_0\", \"max_parallel\": 1}</s>"
+    },
+    {
+      "qid": "S4_policy_tool",
+      "seed": 303,
+      "reused": 262144,
+      "gen_tokens": 664,
+      "tg_tok_s": 57.85,
+      "finish": "stop",
+      "wall_s": 11.9,
+      "grade": {
+        "pass": true,
+        "score": 1.0,
+        "checks": {
+          "one_call": true,
+          "no_extra_args": true,
+          "service": true,
+          "region": true,
+          "canary_percent": true,
+          "rollback_window_sec": true,
+          "kv_format": true,
+          "max_parallel": true,
+          "korean_3_lines": true,
+          "korean_clean": true
+        },
+        "errors": {},
+        "unterminated_think": false,
+        "loop": false,
+        "garbled": false
+      },
+      "full_text": "[THINK]I need analyze all policy memos chronology latest overrides. I'll respond Korean exactly 3 lines basis then tool once. Should derive final settings.\n\nMemos:\nOP-101 2026-10-02 default kv-gateway canary25 rollback600 region seoul-a KV bf16 owner.\nOP-117 2026-10-09 16GiB card nodes kv-gateway max_parallel4; kv-router max_parallel8.\nOP-124 2026-11-04 revision OP-101 region: during seoul-a power work both kv-gateway router region busan-b.\nOP-131 2026-11-21 revision: kv-gateway KV q8_0 canary10 lower. kv-router bf16 maintained.\nOP-138 2026-11-28 revision OP-101 rollback window: kv-gateway rollback based on canary at application <=5% 1800 sec, greater 900 sec.\nOP-145 2026-12-19 latest: OP-124 abolished because power work ended. kv-gateway canary 5 lower. 16GiB card nodes max_parallel OP-117 replaced 1. kv-router canary15 maintained.\n\nRegion after OP-124 abolished: what region? OP-101 original seoul-a restored. So region seoul-a. KV q8_0, canary5, rollback since <=5 =>1800. max_parallel1. service kv-gateway. Should have exactly 3 Korean lines rationale. Could write:\nOP-145(2026-12-19)이 가장 최신 개정이므로 OP-124는 폐지되어 kv-gateway의 리전은 OP-101의 seoul-a로 복원된다.\nOP-131에 따라 KV 형식은 q8_0이며, OP-138의 롤백 창은 canary 5% 이하이므로 1800초로 한다.\nOP-145로 canary는 5%이고 16 GiB 카드 노드 max_parallel은 1이며, kv-router의 bf16·canary 15%는 kv-gateway 롤아웃 인자에 반영하지 않는다.\nThen apply_rollout service kv-gateway region seoul-a canary_percent5 rollback_window_sec1800 kv_format q8_0 max_parallel1. Exactly 3 lines then tool. Ensure no extra.[/THINK]OP-145(2026-12-19)가 가장 최신 개정이므로 OP-124는 폐지되어, kv-gateway의 리전은 OP-101의 `seoul-a`로 복원된다.\nOP-131에 따라 KV 형식은 `q8_0`이며, 최종 canary 5%에 맞춰 OP-138의 롤백 창은 1800초로 한다.\nOP-145에 따라 canary는 5%, 16 GiB 카드 노드의 max_parallel은 1이며, kv-router의 정책은 롤아웃 인자에 반영하지 않는다.[TOOL_CALLS]apply_rollout[ARGS]{\"service\": \"kv-gateway\", \"region\": \"seoul-a\", \"canary_percent\": 5, \"rollback_window_sec\": 1800, \"kv_format\": \"q8_0\", \"max_parallel\": 1}</s>"
+    },
+    {
+      "qid": "S4_policy_tool",
+      "seed": 404,
+      "reused": 262144,
+      "gen_tokens": 656,
+      "tg_tok_s": 56.21,
+      "finish": "stop",
+      "wall_s": 12.09,
+      "grade": {
+        "pass": true,
+        "score": 1.0,
+        "checks": {
+          "one_call": true,
+          "no_extra_args": true,
+          "service": true,
+          "region": true,
+          "canary_percent": true,
+          "rollback_window_sec": true,
+          "kv_format": true,
+          "max_parallel": true,
+          "korean_3_lines": true,
+          "korean_clean": true
+        },
+        "errors": {},
+        "unterminated_think": false,
+        "loop": false,
+        "garbled": false
+      },
+      "full_text": "[THINK]I need respond Korean exactly 3 lines grounds then one tool call. Should compute policy latest:\nOP-101 2026-10-02 default canary25 rollback600 region seoul-a KV bf16 owner platform.\nOP-117 2026-10-09 kv-gateway 16GiB max_parallel4; kv-router8. Later OP-145 2026-12-19 latest 16GiB max_parallel1 replaces OP-117. canary5 latest OP-145 replaces OP-124? OP-124 region busan-b during power. OP-131 2026-11-21 KV q8_0 canary10, router bf16. OP-138 rollback based canary applied: <=5% 1800 else900. OP-145 cancels OP-124 (power ended), kv-gateway canary5, 16GiB max_parallel1, kv-router canary15 remains. Region? OP-124 superseded/cancelled so OP-101 region seoul-a remains. KV q8_0, canary5, rollback1800, region seoul-a, max_parallel1. I'll write exactly 3 lines Korean accurate. Could say:\n\"OP-145(2026-12-19)가 최신 정책이며 OP-124를 폐지하고 kv-gateway canary를 5%로, 16 GiB 카드 노드 max_parallel을 1로 지정한다.\"\n\"OP-131에 따라 kv-gateway KV 형식은 q8_0이며, kv-router는 OP-145에 따라 canary 15%를 유지하고 max_parallel 8이다.\" Perhaps router maxparallel from OP117 unaffected yes but only need gateway. \"OP-138에 따라 적용 시점 canary가 5% 이하이므로 롤백 창은 1800초다.\"\n\"OP-124 폐지로 OP-101의 리전 seoul-a가 유지된다.\" Exactly 3 lines. Then call apply_rollout service kv-gateway region seoul-a canary_percent5 rollback_window_sec1800 kv_format q8_0 max_parallel1. Should have no extra text. Ensure three lines before tool. Could combine lines. User asks 먼저 근거 한국어로 정확히 3줄. I should provide exactly 3 lines no bullets perhaps each separate. Then tool. Use Korean. No fabrication. I'll do.[/THINK]OP-145(2026-12-19)가 최신 개정이며, kv-gateway canary를 5%로 낮추고 16 GiB 카드 노드의 max_parallel을 1로 지정한다.\nOP-131에 따라 KV 형식은 q8_0이며, OP-138에 따라 적용 시점 canary가 5% 이하이므로 롤백 창은 1800초다.\nOP-124의 지역 공사 memo를 폐지하므로 OP-101의 리전 seoul-a가 유지된다.[TOOL_CALLS]apply_rollout[ARGS]{\"service\": \"kv-gateway\", \"region\": \"seoul-a\", \"canary_percent\": 5, \"rollback_window_sec\": 1800, \"kv_format\": \"q8_0\", \"max_parallel\": 1}</s>"
+    },
+    {
+      "qid": "S4_policy_tool",
+      "seed": 505,
+      "reused": 262144,
+      "gen_tokens": 633,
+      "tg_tok_s": 58.67,
+      "finish": "stop",
+      "wall_s": 11.21,
+      "grade": {
+        "pass": true,
+        "score": 1.0,
+        "checks": {
+          "one_call": true,
+          "no_extra_args": true,
+          "service": true,
+          "region": true,
+          "canary_percent": true,
+          "rollback_window_sec": true,
+          "kv_format": true,
+          "max_parallel": true,
+          "korean_3_lines": true,
+          "korean_clean": true
+        },
+        "errors": {},
+        "unterminated_think": false,
+        "loop": false,
+        "garbled": false
+      },
+      "full_text": "[THINK]I need to respond in Korean. Should carefully synthesize memos chronology. I'll write exactly 3 lines Korean rationale then call apply_rollout once. Should determine parameters.\n\nPolicies:\nOP-101 2026-10-02 defaults canary25 rollback600 region seoul-a KV bf16.\nOP-117 2026-10-09 kv-gateway on 16GiB max_parallel4; kv-router8.\nOP-124 2026-11-04 replaces region: during seoul-a power work both region busan-b.\nOP-131 2026-11-21 kv-gateway KV q8_0 canary10; router bf16.\nOP-138 2026-11-28 replaces rollback window: if canary at application <=5% then1800, else900.\nOP-145 2026-12-19 latest: seoul-a power work ended OP-124 abolished. kv-gateway canary5. 16GiB max_parallel OP-117 replaced 1. kv-router canary15.\n\nNow gateway: region no longer busan-b; latest does not explicitly set region, so OP-101 region seoul-a remains (OP-124 abolished). canary5, max_parallel1, KV q8_0. rollback: at application canary 5% <=5 so 1800 sec. Service likely kv-gateway. Call service \"kv-gateway\", region \"seoul-a\", canary_percent5, rollback_window_sec1800, kv_format q8_0, max_parallel1.\n\nShould have exactly 3 lines Korean before tool. Could say:\n최신 개정(OP-145)에 따라 seoul-a 전력 공사 종료로 OP-124는 폐지되어 리전은 기존 seoul-a를 유지한다.\nOP-145에서 kv-gateway canary를 5%로 낮추고, 16 GiB 카드 노드는 OP-117을 대체해 max_parallel을 1로 한다.\nOP-131의 KV 형식 q8_0이 유지되고, 적용 시점 canary 5% 이하이므로 OP-138에 따라 롤백 창은 1800초다.\nThen tool. Make sure no extra lines. Use tool.[/THINK]최신 개정(OP-145)에 따라 seoul-a 전력 공사 종료로 OP-124가 폐지되므로, kv-gateway의 리전은 기존 seoul-a를 유지한다.\nOP-145에 따라 canary는 5%로 낮추고, 16 GiB 카드 노드의 max_parallel은 OP-117을 대체해 1로 한다.\nOP-131의 KV 형식 q8_0이 유지되고, 적용 시점 canary가 5%이므로 OP-138에 따라 롤백 창은 1800초다.\n\n[TOOL_CALLS]apply_rollout[ARGS]{\"canary_percent\": 5, \"kv_format\": \"q8_0\", \"max_parallel\": 1, \"region\": \"seoul-a\", \"rollback_window_sec\": 1800, \"service\": \"kv-gateway\"}</s>"
+    }
+  ],
+  "startup": {
+    "boot_s": 19.44,
+    "info": "INFO engine=ncx-serve-0 arch=nemochonk backend=cuda gpus=1 blocks=44 vocab=262144 chunk=1024 vram_experts=3945/14336 expert_slots=3945 experts=14336 expert_cache_mib=0 mtp=1 images=0 prefix_cache=1",
+    "ready": "READY 524288 stop",
+    "vram_used_gib": 14.834,
+    "vram_total_gib": 15.984,
+    "rss_gib": 24.07,
+    "host_avail_gib": 18.46,
+    "key_logs": [
+      "[ncx] KV cache type: kfp8v4 (k=fp8 v=q4_0 idx_k=fp8_g64 rot=64)",
+      "[ncx] KV cache: elastic arena (mapped as the context grows, expert pool slots given up in exchange)",
+      "[ncx] PLAN: context 0.78 + trunk 4.33 + state 0.04 (kv_max 2.14 elastic) + scratch 0.57 + experts 8.56 (pool 2748) = 14.63 GiB of budget 15.98 GiB",
+      "[ncx] pinned H2D probe: 27.8 GB/s -> CPU expert pool off (copy the slab instead)",
+      "[ncx] Linux HIP TTM pages_limit: capping auto pinned RAM 39.69 -> 23.06 GiB",
+      "[ncx] host tiers: pinned RAM 23.06 GiB (2.00 GiB of it copies of hot slots), pageable RAM 0.00 GiB, VRAM-only hot 6.56 GiB, non-resident left on HOME_PACK 1.10 GiB",
+      "[ncx] experts: POOL 3817 exact-size hot slots + 128 scratch x 3.19 MiB (8.97 GiB VRAM, elastic VMM), pinned RAM 23.06 GiB, pageable RAM 0.00 GiB, seeded 3817 hot experts in 16.3s",
+      "[ncx] DMTP-5 loaded: 64/512 experts (204.0 MiB, top_k=6, rmode=0), 2b proxy 32768+512 (30.5 MiB), INT8 KV ring W=8192 (4.1 MiB), zero-history gdp_commit (32 GDP layers, 9.0 MiB), total delta 362.0 MiB (0.354 GiB) in 0.1s",
+      "[ncx] serve: speculative decode on (experts in VRAM 27%)"
+    ]
+  },
+  "kv_effective": "kfp8v4",
+  "kv_config_effective": {
+    "kv": "kfp8v4",
+    "k": "fp8",
+    "v": "q4_0",
+    "idx_k": "fp8_g64",
+    "rot": 64
+  },
+  "prefix_prefill": {
+    "prompt_tokens": 262144,
+    "reused": 0,
+    "new_prompt_tokens": 262144,
+    "gen_tokens": 0,
+    "pp_ms": 209545.69,
+    "pp_tok_s": 1251.01,
+    "tg_ms": 0.0,
+    "tg_tok_s": 0.0,
+    "finish": "length",
+    "mtp_acc": 0,
+    "mtp_drafted": 0,
+    "expert_hit_rate": 0.0,
+    "vram_used_gib": 14.938,
+    "rss_gib": 24.44,
+    "wall_s": 209.64
+  },
+  "summary": {
+    "overall": {
+      "passed": 8,
+      "total": 20,
+      "mean_score": 0.466,
+      "length_stops": 8,
+      "unterminated_think": 8,
+      "loop": 0,
+      "garbled": 0
+    },
+    "tasks": {
+      "S1_near_collision": {
+        "passed": 0,
+        "total": 5,
+        "mean_score": 0.0572,
+        "length_stops": 3,
+        "unterminated_think": 3,
+        "loop": 0,
+        "garbled": 0
+      },
+      "S2_four_hop_bug": {
+        "passed": 4,
+        "total": 5,
+        "mean_score": 0.9667,
+        "length_stops": 0,
+        "unterminated_think": 0,
+        "loop": 0,
+        "garbled": 0
+      },
+      "S3_telemetry": {
+        "passed": 0,
+        "total": 5,
+        "mean_score": 0.0,
+        "length_stops": 5,
+        "unterminated_think": 5,
+        "loop": 0,
+        "garbled": 0
+      },
+      "S4_policy_tool": {
+        "passed": 4,
+        "total": 5,
+        "mean_score": 0.84,
+        "length_stops": 0,
+        "unterminated_think": 0,
+        "loop": 0,
+        "garbled": 0
+      }
+    }
+  },
+  "complete": true
+}

@@ -1,0 +1,25 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[ncx] KV cache type: k8v4 (k=q8_0 v=q4_0 idx_k=fp8_g64 rot=0)
+[ncx] routing prior: Section 2 strp_prior_f32
+[ncx] Section 1 (4.77 GiB) read sequentially in 1.4s
+[ncx] ARCH AMD Radeon RX 6900 XT (gfx1030): sm_103, 40 SMs, L2 4 MiB, VRAM 16.0 GiB (discrete) -> class RDNA2, table: RX 6700 XT gfx1031 (boxia, Linux): RDNA2 zero-spill fdot2 GEMM+grouped, sdot4 experts, tmax 1024+pp4096 (12 GiB), cpu_on_pool_frac=0.40; 16 GiB Navi 21: 1.35 GiB reserve for staging + HIP GEMM/GDP/DSA workspace, pp_max up to 16384 in bench | w1 rows/warp 4, w2 passes 4, graphs on (T<=8), scratch 1/8 [16..128] slots, reserve 1.350 GiB, drafting default off, tmax 1024, experts int8 dp4a, 16-bit activations
+[ncx] KV cache: elastic arena (mapped as the context grows, expert pool slots given up in exchange)
+[ncx] PLAN: context 0.78 + trunk 4.33 + state 0.04 (kv_max 2.14 elastic) + scratch 0.57 + experts 8.56 (pool 2748) = 14.63 GiB of budget 15.98 GiB
+[ncx] trunk uploaded: 4.33 GiB in 2.9s
+[ncx] pinned H2D probe: 26.9 GB/s -> CPU expert pool off (copy the slab instead)
+[ncx] host tiers: pinned RAM 23.00 GiB (2.00 GiB of it copies of hot slots), pageable RAM 0.00 GiB, VRAM-only hot 6.56 GiB, non-resident left on HOME_PACK 1.15 GiB
+[ncx] experts: POOL 3817 exact-size hot slots + 128 scratch x 3.19 MiB (8.97 GiB VRAM, elastic VMM), pinned RAM 23.00 GiB, pageable RAM 0.00 GiB, seeded 3817 hot experts in 20.6s
+[ncx] READY: trunk 4.33 GiB + experts 8.97 GiB (pool) + state 0.03 GiB; GPU used 14.26 GiB of 15.98 GiB (plan 14.63 GiB, delta -380 MiB); load 23.6s
+[ncx] routing prior: Section 2 strp_prior_f32
+[ncx] DMTP-5 loaded: 64/512 experts (204.0 MiB, top_k=6, rmode=0), 2b proxy 32768+512 (30.5 MiB), INT8 KV ring W=8192 (4.1 MiB), zero-history gdp_commit (32 GDP layers, 9.0 MiB), total delta 362.0 MiB (0.354 GiB) in 0.1s
+[ncx] serve: speculative decode on (experts in VRAM 27%)
+[kv] elastic pool shrink: hot slots 3817 -> 3290 (freed 1.109 GiB VRAM for KV growth)
+[kv] pos 270336: mapped 1.172 GiB of 2.20 GiB reserved; device used 14.62 GiB
+[pp-pool] indexer scores 66 MiB borrowed (resident 16 MiB)
+[pp-pool] prefill chunk 4096 (super 16384, S=4, decode 1024): 1.43 GiB borrowed from 758 hot slots (758 evicted, 22%), 133 stg groups, 1 ms
+[pp-pool] + 64 staging slots (0.20 GiB), scratch region now 192 slots (96/half)
+[ncx] grouped prefill experts active (AMD RDNA2 MoE BK64 sdot4)
+[pp-pool] restored 757 experts (1 reused untouched, zero copy), 45 ms issue (prefill 172.66s since begin)
+[pp-pool] PCIe during the prefill: 472.89 GiB of expert slabs uploaded in 172.62s = 2.74 GiB/s (2.94 GB/s) average, 224276 expert copies
+[ncx] MTP_STATS used=7 accepted=10 drafted=16 cycles=16 emitted=31
+[ncx] spec: pred 0/0 accepted, lookup 5/10 accepted, 32 tokens in 818 ms

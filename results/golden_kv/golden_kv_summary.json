@@ -1,0 +1,50 @@
+{
+  "positions_total": 16384,
+  "dsa_sparse_start": 2048,
+  "formats": {
+    "q8_0": {
+      "all_16k": {
+        "positions": 16384,
+        "nonfinite": 0,
+        "top1_match": 0.81964,
+        "top5_hit": 0.94501,
+        "kl_mean": 0.239263,
+        "kl_p95": 1.188269,
+        "kl_p99": 4.253546,
+        "kl_max": 16.795297
+      },
+      "sparse_4k_to_16k": {
+        "positions": 12288,
+        "nonfinite": 0,
+        "top1_match": 0.80176,
+        "top5_hit": 0.93717,
+        "kl_mean": 0.264531,
+        "kl_p95": 1.282159,
+        "kl_p99": 4.425755,
+        "kl_max": 16.795297
+      }
+    },
+    "q4_0": {
+      "all_16k": {
+        "positions": 16384,
+        "nonfinite": 0,
+        "top1_match": 0.75281,
+        "top5_hit": 0.90289,
+        "kl_mean": 0.428676,
+        "kl_p95": 2.293671,
+        "kl_p99": 6.712881,
+        "kl_max": 17.71749
+      },
+      "sparse_4k_to_16k": {
+        "positions": 12288,
+        "nonfinite": 0,
+        "top1_match": 0.72778,
+        "top5_hit": 0.88688,
+        "kl_mean": 0.479037,
+        "kl_p95": 2.579468,
+        "kl_p99": 7.110458,
+        "kl_max": 17.71749
+      }
+    }
+  }
+}

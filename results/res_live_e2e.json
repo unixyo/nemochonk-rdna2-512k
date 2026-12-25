@@ -1,0 +1,218 @@
+{
+  "config_path": "<MODEL_DIR>/strata-nemochonk-heretic-compact.json",
+  "vram_idle_before_gib": 0.0748,
+  "tests": {
+    "openai_refuse_rep_pen": {
+      "http_status": 400,
+      "passed": true,
+      "body": {
+        "error": {
+          "type": "invalid_request_error",
+          "message": "repetition_penalty: not supported by the NemoChonk-Nano-95B-A7B engine (the model card: never use one, it crushes the structural tokens)"
+        }
+      }
+    },
+    "openai_tool_call": {
+      "http_status": 200,
+      "wall_s": 1.24,
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+        {
+          "id": "call_ccc2de26866244549f8feee5",
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "arguments": "{\"path\":\"/etc/hostname\",\"start_line\":1}"
+          }
+        }
+      ],
+      "reasoning_present": true,
+      "usage": {
+        "prompt_tokens": 144,
+        "completion_tokens": 37,
+        "total_tokens": 181,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 16
+        },
+        "service_tier": "standard"
+      },
+      "passed": true
+    },
+    "anthropic_messages_tool_thinking": {
+      "http_status": 200,
+      "wall_s": 0.88,
+      "stop_reason": "tool_use",
+      "thinking_blocks": 1,
+      "tool_use_blocks": [
+        {
+          "type": "tool_use",
+          "id": "call_396253b3457a47fe9b901b9f",
+          "name": "get_gpu_temp",
+          "input": {
+            "device_index": 0
+          }
+        }
+      ],
+      "usage": {
+        "input_tokens": 1,
+        "output_tokens": 32,
+        "service_tier": "standard",
+        "cache_creation_input_tokens": 121,
+        "cache_read_input_tokens": 0
+      },
+      "passed": true
+    },
+    "conversation_park_restore": {
+      "a1": {
+        "status": 200,
+        "wall_s": 6.3,
+        "ans": "AMBER-9412",
+        "usage": {
+          "prompt_tokens": 6669,
+          "completion_tokens": 34,
+          "total_tokens": 6703,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 27
+          },
+          "service_tier": "standard"
+        }
+      },
+      "b1": {
+        "status": 200,
+        "wall_s": 4.31,
+        "ans": "COBALT-3827",
+        "usage": {
+          "prompt_tokens": 6669,
+          "completion_tokens": 28,
+          "total_tokens": 6697,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 20
+          },
+          "service_tier": "standard"
+        }
+      },
+      "a2": {
+        "status": 200,
+        "wall_s": 1.44,
+        "ans": "SECRET_TOKEN_A is AMBER-9412; handlers use the alpha prefix.",
+        "cached_tokens": 6669,
+        "restore_logged": true,
+        "usage": {
+          "prompt_tokens": 6696,
+          "completion_tokens": 63,
+          "total_tokens": 6759,
+          "prompt_tokens_details": {
+            "cached_tokens": 6669
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 45
+          },
+          "service_tier": "standard"
+        }
+      },
+      "vram_after_conv_gib": 15.438,
+      "passed": true
+    },
+    "cpu_vision_multimodal": {
+      "http_status": 200,
+      "wall_s": 22.39,
+      "vram_before_gib": 15.438,
+      "vram_after_gib": 15.438,
+      "vram_delta_gib": 0.0,
+      "rss_before_gib": 26.151,
+      "rss_after_gib": 26.295,
+      "answer": "The screenshot shows a **Google Colab** notebook interface in Korean. The notebook filename is **Untitled2.ipynb**, and the right panel shows **GPU RAM usage of 38.6 / 95.6 GB**.",
+      "usage": {
+        "prompt_tokens": 810,
+        "completion_tokens": 134,
+        "total_tokens": 944,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 87
+        },
+        "service_tier": "standard"
+      },
+      "passed": true
+    }
+  },
+  "startup": {
+    "boot_s": 44.02,
+    "engine_pid": 0,
+    "vram_ready_gib": 15.3339,
+    "rss_ready_gib": 25.759,
+    "health": {
+      "status": "ok",
+      "max_context": 524288,
+      "model": "nemochonk-heretic-compact",
+      "family": "nemochonk",
+      "images": true,
+      "api_key": false,
+      "image_generation": false,
+      "loaded": true,
+      "service": "strata"
+    },
+    "status_keys": {
+      "model": "nemochonk-heretic-compact",
+      "context": {
+        "native": 524288,
+        "max_positions": 524288
+      },
+      "vision": {
+        "enabled": true,
+        "available": true,
+        "error": null
+      },
+      "engine": "ncx-serve-0"
+    }
+  },
+  "engine_log_highlights": [
+    "[strata] 2026-12-25 08:06:10 engine started: <REPO_ROOT>/build-hip/strata-nemochonk --serve --model <MODEL_DIR>/Concise-NemoChonk-Nano-95B-A7B-Heretic-Uncensored-Compact.strata --ctx 524288 --spec 1 --ram-gib 23 --conversation-cache-mib 4096 --dmtp5 <MODEL_DIR>/NemoChonk-Nano-95B-A7B-DMTP5.strata --vision <MODEL_DIR>/NemoChonk-Nano-95B-A7B-Vision.strata --vision-mode cpu",
+    "[ncx] vision encoder on CPU: VRAM 0.00 GiB, RAM 1.75 GiB (0.4s)",
+    "[ncx] KV cache type: k8v4 (k=q8_0 v=q4_0 idx_k=bf16 rot=0)",
+    "[ncx] routing prior: Section 2 strp_prior_f32",
+    "[ncx] Section 1 (4.77 GiB) read sequentially in 1.4s",
+    "[ncx] ARCH AMD Radeon RX 6900 XT (gfx1030): sm_103, 40 SMs, L2 4 MiB, VRAM 16.0 GiB (discrete) -> class RDNA2, table: RX 6700 XT gfx1031 (boxia, Linux): RDNA2 zero-spill fdot2 GEMM+grouped, sdot4 experts, tmax 1024+pp4096 (12 GiB), cpu_on_pool_frac=0.40; 16 GiB Navi 21: 1.35 GiB reserve for staging + HIP GEMM/GDP/DSA workspace, pp_max up to 16384 in bench | w1 rows/warp 4, w2 passes 4, graphs on (T<=8), scratch 1/8 [16..128] slots, reserve 0.850 GiB, drafting default off, tmax 1024, experts int8 dp4a, 16-bit activations",
+    "[ncx] KV cache: elastic arena (mapped as the context grows, expert pool slots given up in exchange)",
+    "[ncx] PLAN: context 0.78 + trunk 4.33 + state 0.04 (kv_max 2.62 elastic) + scratch 0.57 + experts 9.06 (pool 2909) = 15.13 GiB of budget 15.98 GiB",
+    "[ncx] trunk uploaded: 4.33 GiB in 3.3s",
+    "[ncx] pinned H2D probe: 28.3 GB/s -> CPU expert pool off (copy the slab instead)",
+    "[ncx] host tiers: pinned RAM 23.00 GiB (2.00 GiB of it copies of hot slots), pageable RAM 0.00 GiB, VRAM-only hot 7.05 GiB, non-resident left on HOME_PACK 0.67 GiB",
+    "[ncx] experts: POOL 4039 exact-size hot slots + 128 scratch x 3.19 MiB (9.45 GiB VRAM, elastic VMM), pinned RAM 23.00 GiB, pageable RAM 0.00 GiB, seeded 4039 hot experts in 37.4s",
+    "[ncx] READY: trunk 4.33 GiB + experts 9.45 GiB (pool) + state 0.03 GiB; GPU used 14.76 GiB of 15.98 GiB (plan 15.13 GiB, delta -380 MiB); load 40.8s",
+    "[ncx] routing prior: Section 2 strp_prior_f32",
+    "[ncx] DMTP-5 loaded: 64/512 experts (204.0 MiB, top_k=6, rmode=0), 2b proxy 32768+512 (30.5 MiB), INT8 KV ring W=8192 (4.1 MiB), zero-history gdp_commit (32 GDP layers, 9.0 MiB), total delta 362.0 MiB (0.354 GiB) in 0.2s",
+    "[ncx] serve: speculative decode on (experts in VRAM 28%)",
+    "[ncx] serve: host-RAM conversation cache ON (4096 MiB, 12 slots, min 1024 tokens)",
+    "[ncx] grouped prefill experts active (AMD RDNA2 MoE BK64 sdot4)",
+    "[ncx] MTP_STATS used=16 accepted=14 drafted=32 cycles=22 emitted=36",
+    "[ncx] MTP_STATS used=11 accepted=19 drafted=29 cycles=12 emitted=31",
+    "[ncx] MTP_STATS used=11 accepted=18 drafted=32 cycles=14 emitted=33",
+    "[ncx] spec: pred 0/0 accepted, lookup 1/5 accepted, 34 tokens in 559 ms",
+    "[ncx] conv-cache: parked 6702 tokens (3 ckpts, 119.8 MiB) in 56.8 ms; slots=1/12 used=119.8/4096 MiB evictions=0",
+    "[ncx] MTP_STATS used=13 accepted=11 drafted=15 cycles=15 emitted=27",
+    "[ncx] spec: pred 0/0 accepted, lookup 1/13 accepted, 28 tokens in 462 ms",
+    "[ncx] conv-cache: parked 6696 tokens (3 ckpts, 119.8 MiB) in 54.2 ms; slots=2/12 used=239.6/4096 MiB evictions=0",
+    "[ncx] conv-cache: restored 6669 tokens (65.4 MiB H2D) in 12.3 ms",
+    "[ncx] MTP_STATS used=32 accepted=22 drafted=51 cycles=36 emitted=62",
+    "[ncx] spec: pred 0/0 accepted, lookup 4/7 accepted, 63 tokens in 1167 ms",
+    "[ncx] conv-cache: parked 6758 tokens (4 ckpts, 147.2 MiB) in 70.5 ms; slots=3/12 used=386.8/4096 MiB evictions=0",
+    "[ncx] spec: pred 0/0 accepted, lookup 8/19 accepted, 134 tokens in 2905 ms"
+  ],
+  "shutdown": {
+    "return_code": 0,
+    "forced_kill": false
+  },
+  "vram_idle_after_gib": 0.0748,
+  "leftover_engine_pids": []
+}
